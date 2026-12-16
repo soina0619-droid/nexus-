@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXUS 考察コミュニティ</title>
+<meta name="claude:search" content="NEXUSは、アニメ・漫画・映画・ドラマ・ゲーム・都市伝説などの謎をユーザー全員で解き明かす考察コミュニティをテーマにした掲示板型コミュニティのプロトタイプです。考察の投稿、ツリー型コメント、いいね、保存、CASE番号付きの未解決の謎、仮説と根拠をつなぐ考察マップ、作品ごとのコミュニティページを操作できます。黒に近いネイビーに紫と青緑をアクセントにした3カラムのダークなデザインで、RedditやX、匿名掲示板、Wikipediaを組み合わせたようなサービスです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0D1017;--sf:#181D28;--hv:#24283A;--ac:#8B7CF6;--tl:#39C6B5;--ink:#E9EDF5;--mu:#929BAD;--ln:#252B39;--ln2:#323a4d;--acs:rgba(139,124,246,.14);--tls:rgba(57,198,181,.13);--sh:0 10px 40px rgba(0,0,0,.45)}
+:root.light{color-scheme:light;--bg:#F5F6FA;--sf:#FFFFFF;--hv:#ECEEF6;--ac:#6B5BEA;--tl:#14907F;--ink:#141824;--mu:#5C6577;--ln:#E1E4EC;--ln2:#cfd4df;--acs:rgba(107,91,234,.10);--tls:rgba(20,144,127,.10);--sh:0 10px 40px rgba(20,24,36,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 "IBM Plex Sans JP","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+.en,.num{font-family:"Space Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.lucide{width:18px;height:18px;stroke-width:1.75;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr) 300px;gap:32px;max-width:1340px;margin:0 auto;padding:0 24px}
+@media(max-width:1180px){.shell{grid-template-columns:216px minmax(0,1fr);gap:28px}.rail{display:none!important}}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr);padding:0 14px}.lnav{display:none!important}}
+/* left nav */
+.lnav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 0 24px;display:flex;flex-direction:column;gap:2px;scrollbar-width:none}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
+.logo b{font:700 21px/1 "Space Grotesk",sans-serif;letter-spacing:.06em}
+.logo small{display:block;font-size:11px;color:var(--mu);margin-top:3px;letter-spacing:.02em}
+.nv{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:8px;color:var(--mu);font-weight:500;font-size:15px;position:relative;transition:background .15s,color .15s}
+.nv:hover{background:var(--sf);color:var(--ink)}
+.nv.on{background:var(--sf);color:var(--ink);font-weight:600}
+.nv.on::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--ac)}
+.nv .ct{margin-left:auto;font-size:12px;color:var(--mu)}
+.nh{font-size:12px;color:var(--mu);padding:18px 12px 6px;font-weight:600}
+.cd{width:8px;height:8px;border-radius:2px;flex:none}
+.lfoot{margin-top:auto;padding:16px 4px 0;display:grid;gap:8px}
+/* buttons, inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border-radius:8px;font-weight:600;font-size:14.5px;background:var(--hv);color:var(--ink);border:1px solid var(--ln);white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:var(--ln2)}
+.btn:active{transform:translateY(1px)}
+.btn.pr{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.pr:hover{filter:brightness(1.08)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13.5px}
+.btn.gh{background:transparent}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input[type=text],input[type=search],input[type=email],input[type=password],select,textarea{width:100%;font-size:16px;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px 13px;min-height:44px;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac)}
+textarea{resize:vertical;line-height:1.75}
+.chk{display:inline-flex;align-items:center;gap:9px;font-size:14px;cursor:pointer;min-height:38px}
+.chk input{width:17px;height:17px;accent-color:var(--ac)}
+/* main */
+.main{padding:0 0 120px}
+.topbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;padding:14px 0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px)}
+.sbar{flex:1;position:relative}
+.sbar input{padding-left:40px;padding-right:56px;background:var(--sf);border-radius:10px}
+.sbar .lucide{position:absolute;left:13px;top:13px;color:var(--mu)}
+.sbar kbd{position:absolute;right:10px;top:10px;font:500 12px/22px "Space Grotesk",sans-serif;color:var(--mu);border:1px solid var(--ln2);border-radius:5px;padding:0 7px}
+.ib{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:9px;color:var(--mu);flex:none;transition:background .15s,color .15s}
+.ib:hover{background:var(--sf);color:var(--ink)}
+.bd{position:absolute;top:5px;right:5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--ac);color:#fff;font:700 10.5px/17px "Space Grotesk",sans-serif;text-align:center}
+.mtop{display:none}
+@media(max-width:860px){.topbar.desk{display:none}.mtop{display:flex;position:sticky;top:0;z-index:15;align-items:center;gap:4px;height:56px;margin:0 -14px;padding:0 10px 0 14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}.mtop .logo{padding:0;margin-right:auto}}
+.av{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:600;flex:none}
+/* right rail */
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:14px 0 24px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+.panel{border:1px solid var(--ln);border-radius:12px;padding:14px 16px;background:var(--sf)}
+.panel h3{margin:0 0 8px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.panel h3 a{margin-left:auto;font-size:12.5px;color:var(--mu);font-weight:500}
+.panel h3 a:hover{color:var(--ink)}
+.rl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--ln);font-size:13.5px;line-height:1.5}
+.rl:first-of-type{border-top:0}
+.rl:hover .tt{color:var(--ac)}
+.rl small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw a{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--hv);color:var(--ink);transition:background .15s}
+.kw a:hover{background:var(--acs);color:var(--ac)}
+.kw a .num{color:var(--mu);font-size:11px;margin-left:4px}
+.rfoot{font-size:12px;color:var(--mu);line-height:1.8;padding:0 4px}
+/* bottom nav */
+.bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0)}
+.bnav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:60px}
+.bnav a{display:grid;place-items:center;align-content:center;gap:2px;font-size:10.5px;color:var(--mu);position:relative}
+.bnav a.on{color:var(--ink)}.bnav a.on .lucide{color:var(--ac)}
+.bnav .pp span{display:grid;place-items:center;width:48px;height:34px;border-radius:10px;background:var(--ac);color:#fff}
+.bnav .lucide{width:21px;height:21px}
+@media(max-width:860px){.bnav{display:block}}
+/* toast / modal */
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;z-index:70;max-width:calc(100% - 32px);box-shadow:var(--sh);display:flex;gap:12px;align-items:center}
+.ov{position:fixed;inset:0;background:rgba(5,7,12,.65);z-index:60;display:grid;place-items:center;padding:16px}
+.dlg{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:22px;width:min(460px,100%);max-height:88vh;overflow:auto;box-shadow:var(--sh)}
+.dlg h3{margin:0 0 10px;font-size:18px}
+</style>
+
+<div class="shell">
+  <nav class="lnav" aria-label="メインナビゲーション" id="lnav"></nav>
+  <main class="main">
+    <div class="mtop">
+      <a class="logo" href="#home" aria-label="NEXUS ホーム"><span id="lg2"></span><b>NEXUS</b></a>
+      <a class="ib" href="#search" aria-label="検索"><i data-lucide="search"></i></a>
+      <a class="ib" href="#notifications" aria-label="通知"><i data-lucide="bell"></i><span class="bd" id="nb2" hidden></span></a>
+      <button class="ib" data-act="mode" aria-label="表示モード切替"><i data-lucide="sun-moon"></i></button>
+    </div>
+    <div class="topbar desk">
+      <form class="sbar" data-form="search" role="search"><i data-lucide="search"></i><input type="search" id="q" name="q" placeholder="作品・謎・キーワード・#タグを検索" autocomplete="off"><kbd>/</kbd></form>
+      <a class="ib" href="#notifications" aria-label="通知"><i data-lucide="bell"></i><span class="bd" id="nb" hidden></span></a>
+      <button class="ib" data-act="mode" aria-label="表示モード切替" title="ダーク／ライト"><i data-lucide="sun-moon"></i></button>
+      <span id="me"></span>
+    </div>
+    <div id="app" aria-live="polite"><p style="color:var(--mu);padding:40px 0">読み込み中…</p></div>
+  </main>
+  <aside class="rail" id="rail" aria-label="情報発見エリア"></aside>
+</div>
+<nav class="bnav" aria-label="モバイルメニュー"><div>
+  <a href="#home" data-r="home"><i data-lucide="home"></i>ホーム</a>
+  <a href="#search" data-r="search"><i data-lucide="search"></i>検索</a>
+  <a href="#new" class="pp" data-r="new"><span><i data-lucide="plus"></i></span>投稿</a>
+  <a href="#trend" data-r="trend"><i data-lucide="trending-up"></i>トレンド</a>
+  <a href="#me" data-r="me"><i data-lucide="user"></i>マイページ</a>
+</div></nav>
+<div id="modal"></div>
+
+<style>
+/* shared content */
+.ph{margin:6px 0 18px}
+.ph h1{margin:0;font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:700;letter-spacing:.01em}
+.ph p{margin:6px 0 0;color:var(--mu);font-size:14.5px}
+.eb{font:600 12px/1 "Space Grotesk",sans-serif;color:var(--tl);letter-spacing:.08em;display:inline-flex;gap:6px;align-items:center}
+.sec{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.sec h2{margin:0;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec h2 .lucide{color:var(--mu)}
+.sec a,.sec .more{margin-left:auto;font-size:13px;color:var(--mu);display:inline-flex;align-items:center;gap:2px}
+.sec a:hover{color:var(--ink)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;display:inline-flex;gap:6px;align-items:center;padding:0 14px;min-height:44px;font-weight:600;font-size:14.5px;color:var(--mu);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs .on{color:var(--ink);border-color:var(--ac)}
+.fl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 4px}
+.fc{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:7px;border:1px solid var(--ln);font-size:13px;color:var(--mu);transition:all .15s}
+.fc:hover{color:var(--ink);border-color:var(--ln2)}
+.fc.on{color:var(--ink);background:var(--hv);border-color:var(--ln2)}
+.tl{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--c);padding:1px 8px 1px 6px;border-radius:5px;background:color-mix(in srgb,var(--c) 13%,transparent);white-space:nowrap}
+.tl i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.mock{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--tl);border:1px solid color-mix(in srgb,var(--tl) 45%,transparent);padding:0 7px;border-radius:5px;line-height:20px;white-space:nowrap}
+.note{font-size:12.5px;color:var(--mu)}
+.empty{padding:44px 16px;text-align:center;color:var(--mu)}
+/* post cards */
+.feed{border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--sf)}
+.pc{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:4px 16px;padding:15px 18px 12px;border-top:1px solid var(--ln);transition:background .15s}
+.pc:first-child{border-top:0}.pc.wi{grid-template-columns:minmax(0,1fr) auto}.pc h3,.pc .pv{grid-column:1}
+.pc:hover{background:color-mix(in srgb,var(--hv) 55%,var(--sf))}
+.pm{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-size:12.5px;color:var(--mu)}
+.pm .cat{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:500;position:relative;z-index:2}
+.pm a{position:relative;z-index:2}.pm a:hover{color:var(--ink);text-decoration:underline}
+.pm .sep{opacity:.5}
+.pc h3{margin:4px 0 0;font-size:16.5px;line-height:1.5;font-weight:600}
+.pc h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.pc:hover h3{color:color-mix(in srgb,var(--ink) 85%,var(--ac))}
+.pv{margin:4px 0 0;color:var(--mu);font-size:14px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pv.blur{filter:blur(5px);user-select:none}
+.ofc{font-size:10.5px;font-weight:600;color:#fff;background:var(--ac);border-radius:4px;padding:0 5px;line-height:17px;vertical-align:1px}
+.spw{font-size:12px;color:#E5A84B;display:inline-flex;gap:4px;align-items:center}
+.th{width:104px;height:78px;border-radius:8px;overflow:hidden;border:1px solid var(--ln);align-self:center;grid-row:2/4;grid-column:2}
+.th svg,.th img{display:block;width:100%;height:100%;object-fit:cover}
+.ps{grid-column:1/-1;display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin-top:8px}
+.ps>span{display:inline-flex;align-items:center;gap:5px}
+.ps .lucide{width:15px;height:15px}
+.ps .au{color:var(--ink);opacity:.85}
+.bmb{margin-left:auto;position:relative;z-index:2;display:grid;place-items:center;width:34px;height:34px;border-radius:8px;color:var(--mu);transition:background .15s,color .15s}
+.bmb:hover{background:var(--hv);color:var(--ink)}
+.bmb.on{color:var(--ac)}.bmb.on svg{fill:currentColor}
+@media(max-width:600px){.pc{padding:14px 14px 10px}.th{width:76px;height:76px}.pc h3{font-size:15.5px}.ps{gap:4px 12px}.ps .tg2{display:none}}
+.hl{background:var(--acs);color:var(--ink);border-radius:3px;padding:0 2px}
+.more2{display:flex;justify-content:center;padding:14px}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+/* ============================================================
+   NEXUS prototype — data layer
+   読み書きはすべて Store 経由。Supabase 等に移行する際は Store.load/save を
+   API 呼び出し（threads / comments / cases / reports ... テーブル）に差し替える想定。
+   ============================================================ */
+const KEY='nexus.v1',MODE='nexus.mode';
+const Store={load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){toast('保存容量の上限に達しました')}}};
+const now=()=>Date.now(),M=60000,rid=()=>Math.random().toString(36).slice(2,9);
+const TY={hyp:{l:'仮説・考察',c:'#8B7CF6',i:'lightbulb',d:'自分なりの説や読み解きを提示する'},mys:{l:'謎・疑問',c:'#E5A84B',i:'help-circle',d:'気になった点、わからない点を問いかける'},evi:{l:'根拠・伏線',c:'#39C6B5',i:'link',d:'作中の描写や伏線を記録・共有する'},free:{l:'自由討論',c:'#5B9BF0',i:'message-circle',d:'感想や予想を気軽に語り合う'},cnt:{l:'反論・別解釈',c:'#E46FA5',i:'git-branch',d:'既存の説に異なる見方を示す'}};
+
+function seedSample(){
+  const T=now();
+  const categories=[
+    {id:'anime',name:'アニメ',color:'#E46F6F',icon:'tv'},
+    {id:'manga',name:'漫画',color:'#E59A4B',icon:'book-open'},
+    {id:'movie',name:'映画',color:'#5B9BF0',icon:'film'},
+    {id:'drama',name:'ドラマ',color:'#B07CF6',icon:'clapperboard'},
+    {id:'game',name:'ゲーム',color:'#39C6B5',icon:'gamepad-2'},
+    {id:'geinou',name:'芸能・ゴシップ',color:'#E46FA5',icon:'mic',note:'番組づくりや業界の仕組みを一般論として扱います。実在人物に関する根拠のない噂・誹謗中傷は禁止です。'},
+    {id:'mystery',name:'都市伝説・ミステリー',color:'#7C8CF6',icon:'ghost'},
+    {id:'other',name:'その他',color:'#8D95A6',icon:'shapes'}
+  ];
+  const works=[
+    {id:'onepiece',name:'ONE PIECE',cat:'manga',color:'#9a3c12',members:48200,desc:'海賊たちの冒険を描く長期連載の少年漫画。「ひとつなぎの大秘宝」と、世界から消された歴史をめぐる謎が物語の軸になっている。'},
+    {id:'lumina',name:'エコーズ・オブ・ルミナ',cat:'game',color:'#0f6b63',members:26400,desc:'灯台の街を何度も周回しながら、世界の真実に迫るアドベンチャーゲーム。周回ごとに少しずつ変わる街並みが考察の的になっている。（架空の作品）'},
+    {id:'atlas',name:'水底のアトラス',cat:'movie',color:'#1e3f99',members:21300,desc:'水に沈んだ街で目覚めた青年が、自分の記憶をたどっていく長編映画。解釈が大きく割れるラストシーンで知られる。（架空の作品）'},
+    {id:'witness',name:'最後の証言者',cat:'drama',color:'#5b2192',members:18700,desc:'資産家殺害事件をめぐり、証言が二転三転していく連続ミステリードラマ。毎週の犯人予想が盛り上がっている。（架空の作品）'},
+    {id:'canary',name:'灰色のカナリア',cat:'anime',color:'#4b5567',members:15800,desc:'歌うことをやめた少女と、その妹をめぐる青春アニメ。セリフにしない心理描写と、映像演出の細かさが特徴。（架空の作品）'},
+    {id:'kisaragi',name:'きさらぎ駅',cat:'mystery',color:'#352f9e',members:12900,desc:'2000年代にネット掲示板で語られた有名な怪談。実話かどうかではなく、物語としての構造や広がり方を考察するコミュニティ。'},
+    {id:'hyakki',name:'百鬼夜行録',cat:'manga',color:'#0b5d72',members:6400,desc:'妖怪と共に旅をする少女の怪異譚。季節を感じさせる描写と、妖怪の名前に込められた意味が注目されている。（架空の作品）'},
+    {id:'cascade',name:'カスケード文書',cat:'mystery',color:'#2b3647',members:5200,desc:'ネット上で公開された創作ミステリー企画の暗号文書。参加者が協力して解読を進めている。（架空の企画）'},
+    {id:'variety',name:'バラエティ番組全般',cat:'geinou',color:'#8f1a4f',members:4100,desc:'テレビ番組の作り方や業界の慣習を、一般論として考えるコミュニティ。特定の個人の噂は扱わない。'},
+    {id:'geshi',name:'二度目の夏至',cat:'movie',color:'#8a6408',members:3900,desc:'十年ぶりに再会した姉弟のひと夏を描く、静かな会話劇の映画。（架空の作品）'},
+    {id:'nazotoki',name:'謎解きイベント',cat:'other',color:'#7c2d12',members:3100,desc:'謎解きイベント・脱出ゲーム全般の話題。作り手の情報設計に注目した考察も多い。'}
+  ];
+  const cols=['#8B7CF6','#3E8BE0','#2BA594','#C0609A','#D08A3A','#6E7BF2','#B85C5C','#3F9FB5','#9A6FD8','#5C8F4A'];
+  const un=['ゆうき','考察厨のミナト','伏線回収係','しずく','ネコ田','夜更かしの探偵','ハル','ロジカル太郎','月見うどん','Kei'];
+  const bios=['ゲームとアニメの考察が好き。','伏線は全部メモする派。','回収された瞬間が一番好き。','キャラクターの心理を読むのが得意です。','雑食。とりあえず全部観る。','ミステリーと犯人予想担当。','映像演出オタク。','根拠のある考察を心がけています。','都市伝説と怪談を物語として楽しむ人。','映画館に住みたい。'];
+  const users=un.map((n,i)=>({id:'u'+(i+1),no:i+1,name:n,bio:bios[i],color:cols[i],joined:T-(400-i*30)*1440*M}));
+  // thread: [id,type,cat,work,case,author,title,body,tags,spoiler,ageMin,views,likes,img,comments]
+  // comment: [author,stance,body,likes,ageMin,parentIdx,flag]
+  const R=[
+   ['t1','hyp','manga','onepiece','c002','u2','「空白の100年」と“Dの意志”はひとつの事実の表と裏、という説',
+    'ずっと気になってるんだけど、「空白の100年」の出来事と、“D”の名を持つ者たちが受け継いでいるものって、別々の謎じゃなくて同じ一つの事実の表と裏なんじゃないかと思ってる。\n\n根拠として挙げたいのは3つ。\n1. 歴史を語る手段（ポーネグリフ）が意図的に「読めないもの」にされていること\n2. “D”の者たちが、血筋を超えて同じ方向（自由・解放）を向いた生き方をすること\n3. 世界の権力側が、両方を同時に恐れているように見えること\n\n>歴史を消したい側と、歴史を体現してしまう側\nこの対立構造で見ると、最終章で一気につながる気がする。反論歓迎。',
+    ['空白の100年','伏線','最終章'],false,190,4820,312,null,[
+     ['u3','補足','2の「同じ方向を向く」は本当にそう。血筋というより“思想の継承”として描かれてる場面が多い印象。',48,170],
+     [null,'反論','面白いけど、それだと“D”が何を意味するのかって問題が残らない？ 同じ事実の表裏なら名前にも意味があるはず',31,150],
+     ['u8','補足','>>2 名前の意味が明かされること自体が“空白の100年”の答えになる構造なら矛盾しないと思う',22,120,1],
+     ['u2','賛成','>>3 まさにそれが言いたかった。謎が二つあるんじゃなくて、答えが一つなんだと思う',19,100,2],
+     ['u5','賛成','3の“権力側が両方を恐れている”って視点は新鮮。1巻から読み返したくなった',17,80],
+     ['u9','別解釈','逆に“空白の100年”の当事者が今も生きてる説を推したい。長命なキャラがいる世界観だし',12,30]]],
+   ['t2','hyp','manga','onepiece','c001','u5','「ひとつなぎの大秘宝」の正体、みんなの仮説を一か所に集めたい',
+    '最終章に入ってから、ワンピースが“物”なのか“概念”なのかって議論が再燃してるので、仮説を一か所に集めたい。\n\n自分は「失われた歴史そのもの（記録）」派。宝箱を開けたら世界の見え方が全部変わる、みたいな展開を想像してる。\n\nみんなの仮説と、その根拠を一言でもいいので書いてほしい！',
+    ['最終章','仮説まとめ'],false,1460,9310,540,null,[
+     ['u2','別解釈','“物”と“概念”の両方説。物理的な何かがあって、それを見た人の価値観が変わる、みたいな',40,1400],
+     ['u7','賛成','記録派に一票。冒険の終着点が“知ること”なのは物語としてきれい',26,1300],
+     [null,'反論','あえて言うと、すごく単純な“宴”みたいなオチもありえると思ってる。作品のテーマ的に',33,1100],
+     ['u4','補足','>>3 それ好き。笑って終われるのがこの作品っぽい',15,900,2],
+     ['u8','補足','>>4 “単純な答え”と“世界が変わる”は両立する気もする',9,600,3]]],
+   ['t3','hyp','movie','atlas','c003','u3','『水底のアトラス』ラストの“二つ目の月”は現実か、夢か',
+    'ラストで主人公が水面から顔を出したときに見える“二つ目の月”。あれを夢オチ扱いしてる感想が多いけど、自分は||現実で、主人公がいた世界そのものが最初から“水底”だった||と読んだ。\n\n冒頭の、窓の外の光がゆらいでるカット。あれが最大の伏線だと思う。',
+    ['ラストシーン','解釈','伏線'],true,300,6120,428,null,[
+     ['u10','賛成','冒頭のゆらぎ、2回目観たときに鳥肌立った。||水の中から見た光||だよね',55,280],
+     ['u6','反論','でも中盤で雨が降るシーンあるよね？ 水底で雨は説明つかなくない？',29,240],
+     ['u3','補足','>>2 あの雨、||上から降ってくるんじゃなくて下から上がってる||ように見えるカットがある。スロー再生してみて',61,200,1],
+     ['u6','賛成','>>3 確認した。完全に上がってる…撤回します',24,150,2],
+     [null,'別解釈','二つ目の月＝もう一人の自分の視点、っていう比喩として見てた。どっちでも成立するのがこの映画のすごさ',18,60]]],
+   ['t4','hyp','anime','canary','c007','u4','『灰色のカナリア』第8話、アオイが「もう歌わない」と言った本当の理由',
+    '第8話でアオイが「もう歌わない」って言った場面。表面的には諦めだけど、||妹を守るための嘘||だったと思う。\n\n理由：\n・直前のカットで手を強く握りしめている\n・その話だけED映像の色が戻っている\n・第3話で「嘘をつくとき目をそらす」癖が描写済み\n\n心理描写の積み重ねが丁寧すぎて、気づいた瞬間に泣いた。',
+    ['キャラ心理','第8話','演出'],true,520,5480,389,null,[
+     ['u7','賛成','第3話の癖の描写、完全に見落としてた…見返します',34,500],
+     ['u8','補足','EDの色が戻る演出は第5話でも一回だけある。そのときも“本心を隠したシーン”の直後',47,460],
+     [null,'反論','嘘というより“自分にも言い聞かせてる”んじゃないかな。どっちの解釈でも切ないけど',25,400],
+     ['u4','補足','>>3 それはあると思う。半分本音、半分嘘くらいの温度',12,380,2]]],
+   ['t5','free','drama','witness','c004','u6','【犯人予想】『最後の証言者』第6話時点のまとめスレ',
+    '第6話までの情報で犯人予想しよう。\n\n容疑者\n・弁護士の真壁\n・被害者の弟・湊\n・家政婦の佐伯\n・刑事の久保（大穴）\n\n自分は||家政婦の佐伯||に一票。第2話の“鍵の位置”の会話が引っかかる。',
+    ['犯人予想','第6話'],true,95,3890,201,null,[
+     ['u2','別解釈','大穴の刑事・久保推し。||事件当日のアリバイだけ他人の証言頼み||なんだよね',44,90],
+     ['u5','賛成','佐伯さん派。お茶を出すタイミングが毎回おかしい',21,80],
+     ['u9','反論','弟の湊が一番怪しく描かれすぎてて、逆に犯人じゃない気がする（ミスリード枠）',30,60],
+     [null,'補足','タイトル回収を考えると“最後に証言する人”が鍵。まだ証言してないのは誰か整理したい',19,40],
+     ['u6','補足','>>4 まだ公式な証言シーンがないのは佐伯と久保の二人だけ',27,20,3]]],
+   ['t6','hyp','game','lumina','c005','u8','『エコーズ・オブ・ルミナ』の世界は“ループ”ではなく“上書き”では？',
+    'クリア後の考察。ルミナの世界、よく“ループもの”って言われるけど、自分は||過去が上書きされている||と思う。\n\n根拠は、周回ごとに街の看板の文字が少しずつ変わってること。ループなら同じはずなのに、変化が“蓄積”してる。',
+    ['世界観','周回要素','ストーリー'],true,2900,7340,466,null,[
+     ['u10','賛成','看板の件、比較画像を別スレにまとめたよ。完全に変わってた',38,2800],
+     ['u3','補足','NPCの台詞も、前の周回の出来事を“夢で見た”って言うのが増えていく',41,2600],
+     [null,'反論','上書きなら、最初の世界の記憶を持ってる主人公は何者なんだろう',16,2000],
+     ['u8','別解釈','>>3 主人公だけが“上書き前のバックアップ”って考えると筋が通る',29,1800,2],
+     ['u2','反論','>>4 バックアップ説だと、終盤の“名前の別表記”の説明がつかなくない？',11,1500,3]]],
+   ['t7','hyp','mystery','kisaragi','c006','u9','きさらぎ駅の話、“時刻”に注目すると構造が見えてくる',
+    '有名なネット怪談「きさらぎ駅」。投稿の“時刻”を並べると、書き込みの間隔は短くなっていくのに、本人の体感時間はむしろ長くなってる。\n\nこれが意図的な創作だとしたら上手すぎるし、偶然でも面白い。時間の感覚がずれていく描写として読むと怖さが増す。\n\n※実話かどうかではなく、物語としての構造の話です。',
+    ['ネット怪談','構造分析'],false,700,4410,255,null,[
+     ['u10','賛成','体感と実時間のずれ、怪談の“異界”表現として王道だよね',22,650],
+     [null,'補足','昔話の“浦島太郎”型の時間のずれと比較すると面白いかも',31,600],
+     [null,null,'【驚愕】考察するだけで毎日3万円稼げる方法はこちら→ 詳しくはプロフで',0,500,null,'spam'],
+     ['u6','別解釈','実況形式だからこそ、読者も同じ“待ち時間”を体験する。そこが怖さの正体だと思う',26,300]]],
+   ['t8','mys','anime','canary',null,'u7','『灰色のカナリア』OPの“逆再生みたいな花びら”って意味ある？',
+    'OP映像の途中で、花びらが下から上に舞い上がるカットあるじゃん。あれ逆再生っぽいけど何か意味あるのかな？ 単なる演出？',
+    ['OP','演出'],false,45,820,38,null,[
+     ['u4','補足','最終回に向けて“時間が戻る”展開の暗示って説を見かけた',9,40],
+     ['u8','反論','公式のコメントがない以上断定はできないけど、単に“散ったものが戻る”＝再生のイメージだと思う',14,30]]],
+   ['t9','free','movie','geshi',null,'u10','『二度目の夏至』観てきた。説明しない映画の良さを語りたい',
+    '登場人物が何を考えてるか一切説明しないのに、最後の5分で全部わかる感覚。\n\n説明しすぎない映画って、観客を信頼してくれてる感じがして好き。同じ系統のおすすめも知りたい。',
+    ['感想','演出'],false,240,1290,96,null,[
+     ['u3','賛成','わかる。セリフじゃなくて“間”で語る映画は2回目が本番',12,220],
+     [null,'補足','あの映画、音楽が入るタイミングが全部“誰かが本音を言いかけた瞬間”なんだよね',20,150]]],
+   ['t10','hyp','manga','hyakki','c009','u3','『百鬼夜行録』の妖怪の名前、全部“季語”になってる説',
+    '『百鬼夜行録』に出てくる妖怪の名前、調べたら“季語”になってるものが多い。\n\n・朧（春）\n・蜩（秋）\n・霜夜（冬）\n\n登場順も季節順になってる気がする。もしそうなら、次に出てくるのは夏の季語の名前のはず。',
+    ['伏線','ネーミング'],false,1900,3980,301,null,[
+     ['u9','賛成','これすごい。次の新キャラの名前で答え合わせできるね',36,1850],
+     ['u5','補足','単行本のおまけページで俳句の話をしてた回があった気がする（うろ覚え）',15,1700],
+     [null,'別解釈','季節が一巡したところで最終章、って構成なら残り話数も読めるかも',28,1200]]],
+   ['t11','free','geinou','variety',null,'u5','バラエティの“台本あり”、どこまでなら許せる？',
+    'バラエティ番組の“台本あり”問題。流れが決まってるのはある程度当然だと思うけど、リアクションまで決まってたら冷める。\n\nみんなの許容ラインってどこ？\n※特定の番組・出演者の話ではなく、一般論としてお願いします。',
+    ['番組づくり','一般論'],false,380,2110,88,null,[
+     ['u2','補足','“構成”と“仕込み”は分けて考えたい。段取りはOK、結果を偽るのはNG',24,360],
+     ['u7','賛成','ドッキリ系は視聴者も“お約束”として楽しんでる面あるよね',11,300],
+     [null,'反論','ドキュメンタリーっぽく見せてるものだけは台本NGだと思う。見せ方の問題',19,200]]],
+   ['t12','hyp','mystery','cascade','c008','u8','『カスケード文書』3行目は換字式じゃなくて“座標”説',
+    'ネットの創作ミステリー企画『カスケード文書』の3行目、みんな換字式暗号として解こうとしてるけど、数字の並びが緯度経度っぽくない？\n\n2桁ずつ区切ると、それっぽい形になる。',
+    ['暗号','謎解き'],false,60,640,41,null,[
+     ['u6','賛成','2桁区切り、試したら確かにそれっぽい',13,50],
+     ['u10','反論','でもそれだと4行目の記号の説明がつかない',9,35]]],
+   ['t13','hyp','drama','witness','c004','u2','『最後の証言者』の“証言者”は人じゃない可能性',
+    'タイトル、ずっと“人”だと思ってたけど、||防犯カメラや日記みたいな“物”が最後の証言者||なんじゃないかと思い始めた。\n\n第4話で「物は嘘をつかない」ってセリフがあったのが引っかかってる。',
+    ['タイトル考察','伏線'],true,160,2760,233,null,[
+     ['u6','賛成','それだ…！ ||第1話から映ってる古い掛け時計||が怪しい',39,140],
+     ['u5','補足','>>1 時計の時刻、毎話記録してスレ立てた',14,100,0],
+     [null,'反論','人が証言するクライマックスの方がドラマとしては盛り上がる気もする',10,50]]],
+   ['t14','evi','game','lumina','c005','u6','『ルミナ』本編で未回収の伏線リスト（随時更新）',
+    '本編で回収されてない伏線を整理しておく。\n・灯台の鍵\n・図書館の“閲覧禁止”の棚\n・主人公の名前が一度だけ別表記になる場面\n\n追加があればコメントで。DLCで来るならどれだと思う？',
+    ['伏線','DLC','まとめ'],false,3400,2980,144,null,[
+     ['u8','補足','名前の別表記は“上書き説”とつながるかも（CASE 005参照）',18,3300],
+     ['u1','賛成','閲覧禁止の棚、気になりすぎる',6,3000]]],
+   ['t15','free','other','nazotoki',null,'u4','謎解きイベントの“アハ体験”は、作る側が設計している',
+    '謎解きイベントで“あっ！”ってなる瞬間、作る側は情報の出し順をかなり細かく設計してるらしい。\n考察する側としても、作品の“情報の出し方”に注目すると見え方が変わる気がする。',
+    ['謎解き','作り手視点'],false,4300,980,77,null,[
+     ['u2','賛成','考察って結局“作り手の情報設計を逆算する遊び”なのかも',21,4200]]],
+   ['t16','hyp','manga','onepiece',null,'u7','キャラごとの“笑い声”の描き分けに、生き方がにじみ出てる説',
+    'キャラごとの笑い声の描き分けって、性格や生き方がにじみ出てる気がする。独特な笑い方のキャラほど、物語上の立ち位置もはっきりしてる印象。\n笑い声から読み解ける考察、ほかにもある？',
+    ['キャラ','表現'],false,2500,3120,198,null,[
+     ['u9','賛成','笑い方の個性はほんとに多いよね。吹き出しだけで誰かわかる',20,2400],
+     [null,'補足','笑い声が変わる瞬間があるキャラは、心境の変化のサインになってることが多い気がする',17,2000]]],
+   ['t17','mys','movie','atlas','c003','u9','『水底のアトラス』で時計が止まってる場面、何回あった？',
+    '自分が数えたら3回。でも友達は4回って言ってる。見落としあるかな？',
+    ['小ネタ'],false,1300,1450,52,null,[
+     ['u1','補足','駅のホームの場面も入れたら4回じゃない？',5,1250],
+     ['u3','賛成','>>1 ホームの時計もそう。しかも全部同じ時刻なのがポイント',11,1100,0]]],
+   ['t18','hyp','anime','canary',null,'u8','タイトルの“カナリア”は“炭鉱のカナリア”が元ネタ？',
+    'タイトルの“カナリア”って、危険を知らせる“炭鉱のカナリア”が元ネタだと思う。主人公が毎回、周りより先に異変に気づくのもそれっぽい。',
+    ['タイトル考察','モチーフ'],false,3100,2240,161,null,[
+     ['u4','賛成','“灰色”＝まだ鳴いていない、って解釈もできそう',23,3000],
+     [null,'反論','単純に“歌う鳥”としての意味合いの方が強いと思う',8,2500]]],
+   ['t19','mys','game','lumina',null,'u1','『ルミナ』の図書館の本、全部読んだ人いる？',
+    '図書館にある本を読むと、台詞が変わるNPCがいるって聞いたんだけど本当？ 全部読んだ人いたら教えてほしい。',
+    ['小ネタ','隠し要素'],false,1700,690,24,null,[
+     ['u10','補足','全部じゃないけど、古い童話の本を読むと灯台守の台詞が変わるよ',9,1600],
+     ['u7','賛成','これ知らなかった。周回のついでに試してみる',3,1500]]],
+   ['t20','hyp','mystery','kisaragi','c006','u10','ネット怪談が“実況形式”で広まるのはなぜか',
+    'きさらぎ駅をはじめ、ネット怪談の多くが“実況形式”で広まるのはなぜだろう。\n\n仮説：読者が“リアルタイムで見守る側”になることで、物語の当事者になれるから。',
+    ['ネット怪談','ネット文化'],false,5200,1870,133,null,[
+     ['u6','賛成','見守ってた人たちの書き込みも含めて一つの作品になってるのが面白い',15,5000]]],
+   ['t21','free','manga','hyakki',null,'u5','最新話の見開き、背景にあのキャラがいる気がする',
+    '最新話の見開き、背景の群衆の中に||第1話で退場したキャラ||がいる気がする。意図的だったら泣く。',
+    ['最新話'],true,70,1560,119,null,[
+     ['u3','賛成','いる。服の柄が同じ',19,60]]],
+   ['t22','hyp','geinou','variety',null,'u3','長寿バラエティが“企画の型”を守り続ける理由',
+    '何十年も続くバラエティ番組が、同じ企画の“型”を守り続けるのはなぜか。\n\n仮説：視聴者は新しさより“安心できる型”を見に来ているから。型があるからこそ、少しの変化が際立つ。',
+    ['番組づくり','構造分析'],false,6100,1320,87,null,[
+     ['u8','補足','落語の“型”の話に近い。型があるから演者の個性が見える',14,6000]]],
+   ['t23','evi','game','lumina','c005','u10','【比較画像】周回ごとに変わる“看板の文字”まとめ',
+    '上書き説の根拠として、街の入口にある看板を1周目・2周目・3周目で比較した。\n\n・1周目：文字がすべて読める\n・2周目：一部の文字がかすれる\n・3周目：まったく別の単語に置き換わる\n\nループなら毎回リセットされるはずなので、“蓄積する変化”の証拠になると思う。',
+    ['比較画像','周回要素','世界観'],false,2700,5210,402,'signs',[
+     ['u8','賛成','これは決定的。CASE 005の根拠ノードに追加してほしい',33,2600],
+     [null,'補足','4周目以降も見てみたい。完全に別の看板になる？',12,2200]]],
+   ['t24','evi','movie','atlas','c003','u3','【根拠】冒頭〜中盤の“光のゆらぎ”カットを全部並べてみた',
+    '二つ目の月の考察の根拠になりそうな“光のゆらぎ”のカットを、出てくる順番に並べた。\n\n||ゆらぎは主人公が室内にいるときだけ起きていて、屋外では一度も起きない||。これ、偶然とは思えない。',
+    ['根拠','演出','ラストシーン'],true,260,3340,287,'ripple',[
+     ['u10','賛成','屋外では起きない、は気づかなかった…',21,230],
+     ['u6','反論','屋外のシーンは照明の都合ってこともありそう。制作側の意図かは分からないかも',9,180]]],
+   ['t25','cnt','movie','atlas','c003','u6','【別解釈】“二つ目の月”は現実でも夢でもなく“記憶”',
+    '現実説・夢説どちらも根拠があるけど、第三の読み方として“記憶の中の風景”説を出したい。\n\n止まった時計が全部同じ時刻なのは、主人公の記憶がその瞬間で止まっているから。二つ目の月は、そのとき見ていた月の“残像”なんじゃないか。',
+    ['別解釈','ラストシーン'],false,140,2480,196,null,[
+     ['u3','補足','時計の件とつながるのは面白い。現実説とも両立できそう',17,120],
+     ['u9','賛成','記憶説いちばん好きかも',8,80]]],
+   ['t26','cnt','drama','witness','c004','u9','【反論】刑事・久保犯人説は第5話の描写と矛盾する',
+    '久保犯人説が人気だけど、||第5話で久保が事件当日に別の現場の聞き込みをしている映像||がある。\n\nアリバイが“他人の証言頼み”というのは確かだけど、映像証拠がある以上、少なくとも実行犯ではないと思う。',
+    ['反論','犯人予想'],true,75,1980,141,null,[
+     ['u2','反論','>>0 映像の日付が当日だと断定できるカットあった？',12,60],
+     ['u9','補足','>>1 背景のカレンダーが映ってる。日付も一致してる',18,45,0]]],
+   ['t27','evi','drama','witness','c004','u5','毎話の“掛け時計の時刻”を記録してみた（第1〜6話）',
+    '“証言者は物”説の検証として、第1話から映っている掛け時計の時刻を毎話記録した。\n\n第1話から第5話まではずっと同じ時刻で止まっていて、第6話だけ針が動いている。何かが“証言”を始めた合図かもしれない。',
+    ['根拠','検証','タイトル考察'],false,110,2260,214,'clock',[
+     ['u6','賛成','第6話だけ動いてるのは鳥肌',22,90],
+     [null,'補足','美術スタッフの小道具の都合という可能性もあるので、次回も要チェック',7,60]]],
+   ['t28','mys','manga','onepiece','c002','u10','そもそも“空白の100年”で消された記録は何で、誰が消した？ 前提を整理したい',
+    '考察が盛り上がってるけど、前提が人によってバラバラな気がする。\n\n・作中で“確定している事実”\n・強く示唆されていること\n・ファンの推測\n\nこの3つを分けて整理したい。確定事項だけでも挙げてもらえると助かる。',
+    ['前提整理','空白の100年'],false,880,2050,133,null,[
+     ['u3','補足','いいスレ。こういう前提整理はありがたい',14,800],
+     ['u2','補足','確定事項はかなり少ないはず。“示唆”を事実として語らないのが大事',19,700]]],
+   ['t29','evi','anime','canary','c007','u7','第3話・第5話・第8話の“目をそらす”カット比較',
+    'アオイの“嘘をつくときの癖”を、3つの話数で並べてみた。\n\n||どのカットでも、目をそらす直前に一瞬だけ妹の方を見ている||。嘘の理由が妹にある根拠になると思う。',
+    ['比較画像','キャラ心理','演出'],true,410,2890,233,'frames',[
+     ['u4','賛成','並べると一目瞭然。根拠として強い',26,380]]],
+   ['t30','cnt','game','lumina','c005','u2','【別解釈】上書きではなく“並行世界の合流”では？',
+    '上書き説は有力だけど、“名前の別表記”がどうしても引っかかる。\n\n上書きなら名前ごと書き換わるはず。表記が混在しているのは、別々の世界が一つに“合流”しつつあるからでは？',
+    ['別解釈','世界観'],false,1600,2710,158,null,[
+     ['u8','反論','合流なら看板の変化が段階的なのはどう説明する？',13,1500],
+     ['u2','補足','>>1 合流が少しずつ進んでいる、と考えれば段階的な変化とも合う',10,1400,0]]]
+  ];
+  const threads=[],comments=[],reports=[];
+  R.forEach(r=>{
+    const [id,type,cat,work,cs,author,title,body,tags,spoiler,age,views,likes,img,cms]=r;
+    threads.push({id,type,cat,work,case:cs,author,anon:false,title,body,tags,spoiler,created:T-age*M,views,likes,img});
+    const ids=[];
+    cms.forEach(c=>{
+      const cid='c'+rid();ids.push(cid);
+      const o={id:cid,tid:id,parent:c[5]!=null?ids[c[5]]:null,author:c[0],anon:!c[0],stance:c[1],body:c[2],likes:c[3],created:T-c[4]*M};
+      if(c[6]==='spam'){o.hidden=true;reports.push({id:'r'+rid(),kind:'comment',target:cid,reason:'スパム・宣伝',count:3,created:T-480*M})}
+      comments.push(o);
+    });
+  });
+  reports.push({id:'r'+rid(),kind:'thread',target:'t11',reason:'実在人物への誹謗中傷の疑い',count:1,created:T-120*M});
+  // cases: hypotheses with evidence (e:根拠, c:反論)
+  const H=(label,sup,thread,ev)=>({id:'h'+rid(),label,sup,thread,ev:ev.map(([k,l,t,th])=>({id:'e'+rid(),k,label:l,text:t||'',thread:th||null}))});
+  const cases=[
+    {id:'c001',no:1,title:'「ひとつなぎの大秘宝」の正体',work:'onepiece',status:'議論白熱',summary:'物語最大の謎。宝は“物”なのか“概念”なのか、それとも両方か。作中の言及と伏線から正体に迫る。',hyps:[
+      H('失われた歴史の記録',41,'t2',[['e','“歴史”に関わる伏線が終盤に集中','終盤になるほど、歴史に関する手がかりが物語の中心に寄ってきている。'],['c','“宝”としての実体の描写と合わない?','財宝として語られてきた場面との整合性を疑問視する声。']]),
+      H('物と概念の両方',33,null,[['e','見た者の価値観が変わる描写','“見ればわかる”という趣旨の言及と相性が良い。']]),
+      H('“宴”のような単純な答え',26,null,[['e','作品全体の“笑って終わる”テーマ','冒険の楽しさそのものを肯定する作風との一致。'],['c','長年の謎の答えとして弱い','読者の期待とのギャップを懸念する意見。']])]},
+    {id:'c002',no:2,title:'空白の100年の真相',work:'onepiece',status:'未解決',summary:'意図的に消された100年間の歴史。誰が、何を、なぜ消したのか。“Dの意志”との関係も含めて検証する。',hyps:[
+      H('“Dの意志”と表裏一体',47,'t1',[['e','歴史の記録が“読めないもの”にされている','記録手段そのものが封じられていることの意味。'],['e','Dの者が同じ生き方を選ぶ','血筋を超えた思想の継承として描かれている。'],['c','“D”の意味が未解明','名前の意味が分からない限り断定できないという指摘。']]),
+      H('当事者が今も生きている',31,null,[['e','長命なキャラクターが存在する世界観','100年前を直接知る人物がいてもおかしくない。'],['c','直接の証言描写がまだない','示唆にとどまっている点。']]),
+      H('記録は複数の勢力に分散している',22,'t28',[['e','各地に散らばる手がかり','一か所ではなく世界中に断片が残されている構造。']])]},
+    {id:'c003',no:3,title:'『水底のアトラス』ラストの“二つ目の月”',work:'atlas',status:'有力説あり',summary:'ラストで主人公が見上げた“二つ目の月”。現実か、夢か、比喩か。冒頭から仕込まれた映像の伏線をもとに検証する。',hyps:[
+      H('世界は最初から水底だった',52,'t3',[['e','室内でだけ起きる光のゆらぎ','出てくる順に並べると規則性がある。','t24'],['e','下から上がっていく雨','中盤の雨のカットをスロー再生すると逆向き。'],['c','照明の都合の可能性','演出意図か制作上の都合か判断できない。']]),
+      H('もう一人の自分の視点（比喩）',28,null,[['e','鏡像の構図が多い','主人公が反射に映るカットが繰り返し登場する。']]),
+      H('記憶の中の風景',20,'t25',[['e','止まった時計がすべて同じ時刻','記憶がその瞬間で止まっている暗示。','t17']])]},
+    {id:'c004',no:4,title:'『最後の証言者』真犯人は誰か',work:'witness',status:'議論白熱',summary:'証言が二転三転する資産家殺害事件。容疑者4人と“最後の証言者”の正体を、毎話の描写から絞り込む。',hyps:[
+      H('家政婦・佐伯',38,'t5',[['e','第2話の“鍵の位置”の会話','鍵の場所を知っているはずのない発言。'],['e','お茶を出すタイミング','重要な会話のたびに部屋に入ってくる。']]),
+      H('“証言者”は人ではなく物',30,'t13',[['e','「物は嘘をつかない」というセリフ','第4話の印象的な一言。'],['e','掛け時計の時刻の変化','第6話だけ針が動いている。','t27']]),
+      H('刑事・久保',24,null,[['e','アリバイが他人の証言頼み','本人以外の裏付けがない。'],['c','第5話の聞き込み映像と矛盾','当日の映像証拠がある。','t26']]),
+      H('弟・湊（ミスリード）',8,null,[['c','怪しく描かれすぎている','視聴者を誘導する“ミスリード枠”の可能性。']])]},
+    {id:'c005',no:5,title:'『ルミナ』の世界は上書きされているのか',work:'lumina',status:'有力説あり',summary:'周回ごとに少しずつ変わる街。ループなのか、上書きなのか、それとも別の何かか。比較検証で真相に迫る。',hyps:[
+      H('過去が上書きされている',55,'t6',[['e','看板の文字が周回ごとに変化','変化がリセットされず蓄積している。','t23'],['e','NPCが前の周回を“夢で見た”と言う','記憶の残り方に段階がある。']]),
+      H('並行世界の合流',30,'t30',[['e','主人公の名前の別表記','書き換えではなく混在している。','t14']]),
+      H('単純なループ',15,null,[['c','蓄積する変化を説明できない','ループなら毎回リセットされるはず。']])]},
+    {id:'c006',no:6,title:'きさらぎ駅の“時間のずれ”',work:'kisaragi',status:'未解決',summary:'書き込みの間隔と体感時間が食い違っていく構造は、意図されたものか偶然か。怪談を物語として分析する。',hyps:[
+      H('“異界”の時間表現として機能',58,'t7',[['e','書き込み間隔と体感時間の乖離','間隔は短くなるのに、体感は長くなる。'],['e','浦島太郎型の時間のずれとの類似','昔話の異界訪問譚との共通点。']]),
+      H('実況形式が生んだ偶然',42,'t20',[['e','読者も同じ“待ち時間”を体験','実況形式そのものが怖さを生む。'],['c','偶然にしては構造が整いすぎ','意図を感じるという反論。']])]},
+    {id:'c007',no:7,title:'『灰色のカナリア』アオイの“嘘”',work:'canary',status:'有力説あり',summary:'第8話の「もう歌わない」は本心か嘘か。積み重ねられた心理描写と映像演出から読み解く。',hyps:[
+      H('妹を守るための嘘',64,'t4',[['e','嘘をつくとき目をそらす癖','第3・5・8話のカット比較。','t29'],['e','ED映像の色が戻る演出','本心を隠したシーンの直後にだけ起きる。']]),
+      H('自分への言い聞かせ',36,null,[['e','半分本音とも取れる演技','声のトーンが揺れている。']])]},
+    {id:'c008',no:8,title:'『カスケード文書』3行目の意味',work:'cascade',status:'未解決',summary:'創作ミステリー企画の暗号文書。3行目の数字列は暗号か、座標か。参加者みんなで解読を進める。',hyps:[
+      H('緯度経度を示す座標',57,'t12',[['e','2桁区切りで座標の形になる','数字列を区切ると緯度経度らしい並びに。'],['c','4行目の記号を説明できない','次の行とのつながりが不明。']]),
+      H('換字式暗号',43,null,[['c','頻度分析で有意な結果が出ない','一般的な換字式では解けない。']])]},
+    {id:'c009',no:9,title:'『百鬼夜行録』妖怪の名と季節の法則',work:'hyakki',status:'未解決',summary:'妖怪の名前に季語が使われ、登場順が季節順になっているのでは？ 法則が正しければ、次の登場キャラクターも予測できる。',hyps:[
+      H('名前は季語、登場順は季節順',62,'t10',[['e','朧・蜩・霜夜の並び','春・秋・冬の季語が順番に登場。']]),
+      H('季節が一巡すると最終章',38,null,[['c','話数の根拠が薄い','構成の推測にとどまる。']])]}
+  ];
+  const notifs=[
+    {id:'n1',text:'伏線回収係さんがあなたのコメントに返信しました',link:'thread-t17',ts:T-1100*M,read:false},
+    {id:'n2',text:'あなたのスレッド「図書館の本、全部読んだ人いる？」に新しいコメントが2件',link:'thread-t19',ts:T-1500*M,read:false},
+    {id:'n3',text:'CASE 005に新しい根拠「看板の文字が周回ごとに変化」が追加されました',link:'case-c005',ts:T-2600*M,read:true}
+  ];
+  return {ver:2,mode:'sample',categories,works,users,threads,comments,cases,reports,notifs,
+    s:{me:'u1',liked:['t6','t3'],bm:['t1','t6','t13','t23'],votes:{t6:'agree'},follow:['lumina','atlas'],joined:['lumina','atlas','witness'],showSpoil:false,lastPost:0,draft:null}};
+}
+
+/* ---------- 公開初日の状態（運営が用意した枠だけ。架空ユーザー・架空投稿なし） ---------- */
+function seedLaunch(){
+  const T=now();
+  const categories=[
+    {id:'anime',name:'アニメ',color:'#E46F6F',icon:'tv'},
+    {id:'manga',name:'漫画',color:'#E59A4B',icon:'book-open'},
+    {id:'movie',name:'映画',color:'#5B9BF0',icon:'film'},
+    {id:'drama',name:'ドラマ',color:'#B07CF6',icon:'clapperboard'},
+    {id:'owarai',name:'お笑い・バラエティ',color:'#F2A541',icon:'laugh',note:'出演者は実在の方々です。ネタや演出・推理への考察や感想は歓迎、人格攻撃や根拠のない噂は禁止です。'},
+    {id:'game',name:'ゲーム',color:'#39C6B5',icon:'gamepad-2'},
+    {id:'geinou',name:'芸能・ゴシップ',color:'#E46FA5',icon:'mic',note:'実在人物に関する根拠のない噂・誹謗中傷は禁止です。'},
+    {id:'mystery',name:'都市伝説・ミステリー',color:'#7C8CF6',icon:'ghost'},
+    {id:'other',name:'その他',color:'#8D95A6',icon:'shapes'}
+  ];
+  const works=[
+    {id:'tsuda',name:'名探偵津田（水曜日のダウンタウン）',cat:'owarai',color:'#7a2020',members:0,desc:'TBS系「水曜日のダウンタウン」の人気企画。正式名は「犯人を見つけるまでミステリードラマの世界から抜け出せないドッキリ、めちゃしんどい説」。ダイアン津田篤宏が探偵役を担わされ、事件を解決するまで帰れない。2026年12月から第5弾「海を渡った漢と血塗られたゴイゴイスー」を放送中。'},
+    {id:'m1',name:'M-1グランプリ2026',cat:'owarai',color:'#a3720b',members:0,desc:'漫才日本一決定戦。過去最多の12,663組がエントリーし、決勝進出9組が決定。敗者復活戦と決勝戦は12月20日（日）に生放送される。'},
+    {id:'vivant',name:'VIVANT',cat:'drama',color:'#5c4a1e',members:0,desc:'TBS系日曜劇場。2023年に第1シーズン、2026年7月から2クール連続で第2シーズンを放送し、11月8日に最終話を迎えた。12月4日には映画も公開。残された伏線や“違和感”をめぐる考察が続いている。'}
+  ];
+  const op={id:'op',no:0,name:'NEXUS運営',bio:'NEXUSの運営アカウントです。考察テーマの登録や考察スレの作成を行います。',color:'#8B7CF6',official:true,joined:T};
+  const th=(id,type,cat,work,cs,age,title,body,tags,spoiler)=>({id,type,cat,work,case:cs,author:'op',anon:false,title,body,tags,spoiler,created:T-age*M,views:0,likes:0,img:null});
+  const threads=[
+    th('o1','free','owarai','tsuda','c001',40,'【第5弾】名探偵津田「海を渡った漢と血塗られたゴイゴイスー」犯人予想・考察スレ','NEXUS運営です。\n\n水曜日のダウンタウン「名探偵津田」第5弾の考察スレです。気になったシーン、怪しい人物、伏線だと思うポイントを自由に書き込んでください。\n\n・まだ見ていない人がいる部分は ||このように|| 伏せ字に\n・出演者は実在の方々です。演出や推理への考察はOK、人格攻撃はNGでお願いします\n\n「この人が犯人だと思う」という説は、投稿タイプ「仮説・考察」で考察テーマ CASE 001 を選んで投稿すると、考察マップに追加されます。',['名探偵津田','犯人予想','第5弾'],false),
+    th('o2','mys','owarai','tsuda','c002',90,'【まとめ】名探偵津田、シリーズをまたぐ伏線を整理しよう','第4話の「戸隠channel」のように、過去作の要素が後のシリーズで回収されることが話題になっています。\n\n第1弾から第5弾まで、「これは伏線だったのでは？」と思うものを、どの回のどの場面かと一緒に書き込んでください。\n\n>作中で確定したことと、推測は分けて書いてもらえると助かります',['名探偵津田','伏線','まとめ'],false),
+    th('o3','free','owarai','m1','c003',150,'【M-1グランプリ2026】決勝 優勝予想スレ（12/20）','決勝戦は12月20日（日）18:30から、敗者復活戦は同日15:00から生放送です。\n\n優勝予想と、その理由を書き込んでください。決勝後は感想・分析のスレも立てる予定です。\n\n・出場者は実在の芸人さんです。ネタへの感想や分析は歓迎、誹謗中傷はやめましょう',['M-1','優勝予想','漫才'],false),
+    th('o4','mys','drama','vivant','c004',210,'【ネタバレあり】映画『VIVANT』公開後、まだ残っている謎を整理するスレ','第2シーズン最終話と映画で回収されたもの、まだ残っているものを整理しましょう。\n\n書き込むときのお願い\n・映画の内容は ||このように|| 伏せ字に\n・「作中で確定したこと」と「推測」を分けて書く\n\n残っている謎への説は、考察テーマ CASE 004 に仮説として登録できます。',['VIVANT','伏線','映画'],true),
+    th('o5','free','drama','vivant','c005',260,'【予想】VIVANT シーズン3で描かれるのは何か','シーズン3は、現時点で公式には発表されていません（週刊誌などの報道のみ）。\n\n公式発表を待ちながら、残された謎から次に描かれそうな物語を予想しましょう。',['VIVANT','シーズン3','予想'],false),
+    th('o6','free','other',null,null,300,'NEXUSへようこそ｜使い方と投稿のルール','NEXUSは、作品の謎をみんなで解き明かす考察コミュニティです。\n\n使い方\n・気になる作品の「コミュニティ」に参加する\n・投稿タイプ（仮説・考察／謎・疑問／根拠・伏線／自由討論／反論・別解釈）を選んで投稿する\n・考察テーマ（CASE）を選んで投稿すると、考察マップに追加される\n\nルール\n・ネタバレは ||このように|| 伏せ字に\n・実在の人物への誹謗中傷、根拠のない噂は禁止\n・画像は引用の範囲で',['お知らせ'],false)
+  ];
+  const cases=[
+    {id:'c001',no:1,title:'名探偵津田 第5弾、犯人は誰か',work:'tsuda',status:'放送中',summary:'第5弾「海を渡った漢と血塗られたゴイゴイスー」の事件を推理する。放送で気づいた手がかりや怪しい人物を、仮説として投稿しよう。',hyps:[]},
+    {id:'c002',no:2,title:'名探偵津田、シリーズをまたぐ伏線はどこまでつながっているか',work:'tsuda',status:'未解決',summary:'第4話の「戸隠channel」など、過去作の要素が後のシリーズで回収されることが話題に。第1弾から続く仕込みを整理し、次の展開を読む。',hyps:[]},
+    {id:'c003',no:3,title:'M-1グランプリ2026、第22代王者は誰か',work:'m1',status:'決勝 12/20',summary:'決勝は12月20日（日）18:30から生放送。ネタの傾向やこれまでの戦績から優勝を予想しよう。決勝後は勝因の分析へ。',hyps:[]},
+    {id:'c004',no:4,title:'VIVANT、映画公開後も残る謎',work:'vivant',status:'未解決',summary:'第2シーズン最終話と映画を経ても、回収されていない伏線や新たな謎が残っている。確定した事実と推測を分けながら整理する。',hyps:[]},
+    {id:'c005',no:5,title:'VIVANT シーズン3で描かれるものは何か',work:'vivant',status:'公式発表待ち',summary:'シーズン3は公式には未発表（報道のみ）。残された謎から、次に描かれそうな物語を予想する。',hyps:[]}
+  ];
+  return {ver:2,mode:'launch',categories,works,users:[op],threads,comments:[],cases,reports:[],notifs:[],
+    s:{me:null,liked:[],bm:[],votes:{},follow:[],joined:[],showSpoil:false,lastPost:0,draft:null}};
+}
+const seed=mode=>mode==='sample'?seedSample():seedLaunch();
+let db=Store.load();if(!db||db.ver!==2){db=seed('launch');Store.save(db)}
+const save=()=>Store.save(db);
+
+/* ============================ helpers ============================ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=(n,st='')=>`<i data-lucide="${n}"${st?` style="${st}"`:''}></i>`;
+const fmt=n=>n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'万':Number(n).toLocaleString('ja-JP');
+const ago=ts=>{const d=(now()-ts)/M;if(d<1)return'たった今';if(d<60)return Math.floor(d)+'分前';if(d<1440)return Math.floor(d/60)+'時間前';if(d<10080)return Math.floor(d/1440)+'日前';const t=new Date(ts);return t.getFullYear()+'/'+(t.getMonth()+1)+'/'+t.getDate()};
+const hashN=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const hash6=s=>{let x=hashN(s),o='';const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';for(let i=0;i<6;i++){o+=a[x%a.length];x=Math.floor(x/a.length)+i*7919}return o};
+const rng=seed=>{let a=hashN(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const me=()=>db.users.find(u=>u.id===db.s.me)||null;
+const user=id=>db.users.find(u=>u.id===id);
+const cat=id=>db.categories.find(c=>c.id===id)||db.categories[db.categories.length-1];
+const work=id=>db.works.find(w=>w.id===id);
+const kase=id=>db.cases.find(c=>c.id===id);
+const caseNo=c=>'CASE '+String(c.no).padStart(3,'0');
+const live=c=>!c.deleted;
+const liveT=()=>db.threads.filter(t=>!t.deleted);
+const ccount=tid=>db.comments.filter(c=>c.tid===tid&&live(c)).length;
+const score=(t,m)=>{const c=ccount(t.id),h=(now()-t.created)/3600000;if(m==='hot')return(t.likes*2+c*6+t.views*.05)/Math.pow(h+2,1.35);if(m==='likes')return t.likes;if(m==='views')return t.views;if(m==='comments')return c;return t.likes*2+c*5+t.views*.1};
+const sortT=(a,m)=>[...a].sort((x,y)=>m==='new'?y.created-x.created:score(y,m)-score(x,m));
+const plain=s=>String(s).replace(/\|\|([\s\S]+?)\|\|/g,'■■■').replace(/\n+/g,' ').replace(/^>/,'');
+const avatar=(u,sz=28)=>u?`<span class="av" style="background:${esc(u.color)};width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.43)}px">${esc([...u.name][0])}</span>`:`<span class="av" style="background:var(--hv);color:var(--mu);width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.43)}px">名</span>`;
+const authorOf=o=>o.author&&!o.anon?user(o.author):null;
+const nameOf=(o,tid)=>authorOf(o)?esc(authorOf(o).name)+(authorOf(o).official?' <span class="ofc">公式</span>':''):`名無しの考察者 <span class="num" style="font-size:11.5px;opacity:.7">ID:${hash6((tid||o.id)+(o.author||o.id))}</span>`;
+const userLink=(o,tid)=>authorOf(o)?`<a href="#user-${esc(o.author)}">${nameOf(o,tid)}</a>`:nameOf(o,tid);
+const typeL=k=>{const t=TY[k]||TY.free;return `<span class="tl" style="--c:${t.c}"><i></i>${t.l}</span>`};
+function fmtBody(s){
+  let h=esc(s);
+  h=h.replace(/\|\|([\s\S]+?)\|\|/g,'<span class="sp" role="button" tabindex="0" data-act="reveal" title="クリックでネタバレを表示">$1</span>');
+  h=h.replace(/&gt;&gt;(\d+)/g,'<button class="anc" data-act="jump" data-n="$1">&gt;&gt;$1</button>');
+  return h.split('\n').map(l=>l.startsWith('&gt;')?`<blockquote class="qt">${l.slice(4)}</blockquote>`:l).join('<br>').replace(/<br><blockquote/g,'<blockquote').replace(/<\/blockquote><br>/g,'</blockquote>');
+}
+function toast(m,undo){const t=document.createElement('div');t.className='toast';t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='元に戻す';b.style.cssText='color:var(--ac);font-weight:700;min-height:30px';b.onclick=()=>{undo();t.remove()};t.appendChild(b)}document.body.appendChild(t);setTimeout(()=>t.remove(),undo?5000:2400)}
+function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="close"><div class="dlg" role="dialog" aria-modal="true">${html}</div></div>`;icons();const f=$('#modal input:not([type=radio]),#modal textarea,#modal .btn.pr');f&&f.focus()}
+const closeModal=()=>{$('#modal').innerHTML=''};
+const needLogin=msg=>{if(me())return false;modal(`<h3>ログインが必要です</h3><p style="color:var(--mu);margin:0">${esc(msg)}<br>匿名での閲覧・投稿・コメントはログインなしでもできます。</p><div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><a class="btn pr" href="#login" data-act="close">ログイン / 新規登録</a><button class="btn" data-act="close">閉じる</button></div>`);return true};
+function notify(text,link){db.notifs.unshift({id:'n'+rid(),text,link,ts:now(),read:false});save();chrome()}
+const icons=()=>{try{window.lucide&&lucide.createIcons({attrs:{'stroke-width':1.75}})}catch(e){}};
+
+/* ============================ generative art (placeholders, rights-free) ============================ */
+function cover(w,W=400,H=160){
+  const r=rng(w.id),c=w.color;let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="${W}" height="${H}" fill="${c}"/><rect width="${W}" height="${H}" fill="#0D1017" opacity=".35"/>`;
+  const pts=[...Array(14)].map(()=>[r()*W,r()*H]);
+  pts.forEach((p,i)=>pts.slice(i+1).forEach(q=>{const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<W*.28)s+=`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#fff" stroke-opacity="${(.22-d/W*.5).toFixed(2)}" stroke-width="1"/>`}));
+  s+=`<circle cx="${(W*.78).toFixed(0)}" cy="${(H*.35).toFixed(0)}" r="${(H*.62).toFixed(0)}" fill="#fff" opacity=".06"/><circle cx="${(W*.78).toFixed(0)}" cy="${(H*.35).toFixed(0)}" r="${(H*.38).toFixed(0)}" fill="none" stroke="#fff" stroke-opacity=".14"/>`;
+  pts.forEach((p,i)=>s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i%4?2:3.5}" fill="${i%5?'#fff':'#39C6B5'}" opacity="${i%4?.5:.9}"/>`);
+  return s+'</svg>';
+}
+function art(kind){
+  const bg='#141a26',ln='#2c3448',a='#8B7CF6',t='#39C6B5',tx='#c8cfdc';
+  const open=`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="200" fill="${bg}"/>`;
+  if(kind==='signs')return open+[0,1,2].map(i=>{const x=12+i*102;return `<rect x="${x}" y="28" width="92" height="144" rx="6" fill="#1b2232" stroke="${ln}"/><text x="${x+10}" y="48" font-size="11" fill="#7d879b" font-family="sans-serif">LOOP ${i+1}</text><rect x="${x+14}" y="70" width="64" height="40" rx="3" fill="#232b3d" stroke="${i===2?t:a}" stroke-opacity=".8"/>${[0,1,2,3].map(j=>`<rect x="${x+20+j*14}" y="${84}" width="10" height="${12}" rx="1" fill="${tx}" opacity="${i===0?.9:i===1?(j%2?.25:.85):(.9)}" ${i===2&&j%2?`transform="rotate(25 ${x+25+j*14} 90)"`:''}/>`).join('')}<rect x="${x+44}" y="110" width="4" height="46" fill="${ln}"/>`}).join('')+`</svg>`;
+  if(kind==='ripple')return open+[...Array(9)].map((_,i)=>`<path d="M0 ${40+i*16} ${[...Array(9)].map((__,j)=>`Q ${20+j*40} ${32+i*16+(j%2?16:0)} ${40+j*40} ${40+i*16}`).join(' ')}" fill="none" stroke="${i%3?ln:t}" stroke-width="${i%3?1:1.5}" opacity="${.4+i*.06}"/>`).join('')+`<rect x="196" y="40" width="96" height="120" fill="none" stroke="${a}" stroke-opacity=".7"/><circle cx="244" cy="80" r="14" fill="${tx}" opacity=".8"/></svg>`;
+  if(kind==='clock')return open+[...Array(6)].map((_,i)=>{const x=34+(i%3)*96,y=58+Math.floor(i/3)*86,an=i===5?120:300;const rad=an*Math.PI/180;return `<circle cx="${x+20}" cy="${y}" r="30" fill="#1b2232" stroke="${i===5?t:ln}" stroke-width="${i===5?2:1}"/><line x1="${x+20}" y1="${y}" x2="${(x+20+Math.cos(rad)*20).toFixed(1)}" y2="${(y+Math.sin(rad)*20).toFixed(1)}" stroke="${tx}" stroke-width="2" stroke-linecap="round"/><line x1="${x+20}" y1="${y}" x2="${x+20}" y2="${y-14}" stroke="${tx}" stroke-width="2.5" stroke-linecap="round"/><text x="${x+20}" y="${y+46}" font-size="10" fill="#7d879b" text-anchor="middle" font-family="sans-serif">EP${i+1}</text>`}).join('')+`</svg>`;
+  if(kind==='frames')return open+[0,1,2].map(i=>{const x=14+i*100;return `<rect x="${x}" y="36" width="92" height="128" rx="4" fill="#1b2232" stroke="${ln}"/><circle cx="${x+46}" cy="88" r="24" fill="#2a3246"/><path d="M${x+32} 86 q6 -6 12 0 M${x+50} 86 q6 -6 12 0" stroke="${tx}" stroke-width="2" fill="none" transform="translate(${i*3} 0)"/><path d="M${x+20} 150 h52" stroke="${i===2?a:ln}" stroke-width="3"/><text x="${x+8}" y="52" font-size="10" fill="#7d879b" font-family="sans-serif">EP${[3,5,8][i]}</text>`}).join('')+`</svg>`;
+  return open+'</svg>';
+}
+const thumb=t=>t.imgData?`<img src="${esc(t.imgData)}" alt="投稿画像">`:t.img?art(t.img):'';
+
+/* ============================ post card ============================ */
+function card(t,o={}){
+  const c=cat(t.cat),w=work(t.work),bm=db.s.bm.includes(t.id),liked=db.s.liked.includes(t.id),hid=t.spoiler&&!db.s.showSpoil,img=thumb(t),a=authorOf(t),k=t.case&&kase(t.case);
+  return `<article class="pc${img?' wi':''}">
+    <div class="pm"><a class="cat" href="#cat-${esc(c.id)}"><i class="cd" style="background:${esc(c.color)}"></i>${esc(c.name)}</a>${w?`<span class="sep">/</span><a href="#work-${esc(w.id)}">${esc(w.name)}</a>`:''}${typeL(t.type)}${k?`<a href="#case-${esc(k.id)}" class="en" style="font-size:11.5px;color:var(--tl)">${caseNo(k)}</a>`:''}${t.spoiler?`<span class="spw">${I('eye-off','width:13px;height:13px')}ネタバレ</span>`:''}</div>
+    <h3><a href="#thread-${esc(t.id)}">${o.hl?hl(t.title,o.hl):esc(t.title)}</a></h3>
+    ${img?`<div class="th">${img}</div>`:''}
+    <p class="pv${hid?' blur':''}"${hid?' aria-label="ネタバレを含むため本文を伏せています"':''}>${esc(plain(t.body).slice(0,150))}</p>
+    <div class="ps"><span class="au">${avatar(a,18)}${a?esc(a.name):'名無しの考察者'}</span><span>${ago(t.created)}</span><span class="num" title="いいね" style="${liked?'color:var(--ac)':''}">${I('heart')}${fmt(t.likes)}</span><span class="num" title="コメント">${I('message-square')}${fmt(ccount(t.id))}</span><span class="num" title="閲覧数">${I('eye')}${fmt(t.views)}</span>${t.tags.slice(0,2).map(g=>`<a class="tg2" href="#search" data-act="tagsearch" data-tag="${esc(g)}" style="position:relative;z-index:2;color:var(--mu)">#${esc(g)}</a>`).join('')}<button class="bmb${bm?' on':''}" data-act="bm" data-id="${esc(t.id)}" aria-pressed="${bm}" aria-label="${bm?'保存済み':'保存する'}">${I('bookmark')}</button></div>
+  </article>`;
+}
+const hl=(s,q)=>{const e=esc(s),k=esc(q||'');return k?e.split(k).join(`<mark class="hl">${k}</mark>`):e};
+const feed=(arr,o)=>arr.length?`<div class="feed">${arr.map(t=>card(t,o)).join('')}</div>`:`<div class="feed"><p class="empty">まだ投稿がありません。最初の考察を書いてみませんか？</p></div>`;
+
+/* ============================ case metrics ============================ */
+function caseStats(k){
+  const ts=liveT().filter(t=>t.case===k.id);
+  const hyp=k.hyps.length+ts.filter(t=>(t.type==='hyp'||t.type==='cnt')&&!k.hyps.some(h=>h.thread===t.id)).length;
+  const evs=k.hyps.reduce((a,h)=>a+h.ev.length,0)+ts.filter(t=>t.type==='evi'&&!k.hyps.some(h=>h.ev.some(e=>e.thread===t.id))).length;
+  const cm=ts.reduce((a,t)=>a+ccount(t.id),0);
+  const heat=ts.reduce((a,t)=>a+score(t,'hot'),0);
+  return {ts,hyp,evs,cm,heat};
+}
+const heatLv=h=>h>40?5:h>20?4:h>9?3:h>3?2:1;
+const heatBar=lv=>`<span class="heat" title="議論の活発さ ${lv}/5">${[1,2,3,4,5].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span>`;
+const statusC={'未解決':'#E5A84B','議論白熱':'#E46FA5','有力説あり':'#39C6B5','放送中':'#5B9BF0','決勝 12/20':'#E5A84B','公式発表待ち':'#929BAD'};
+function caseCard(k,compact){
+  const st=caseStats(k),w=work(k.work),lv=heatLv(st.heat);
+  return `<article class="cc${compact?' sm':''}">
+    <div class="cch"><span class="en cno">${caseNo(k)}</span><span class="cst" style="--c:${statusC[k.status]||'#929BAD'}">${esc(k.status)}</span></div>
+    <h3><a href="#case-${esc(k.id)}">${esc(k.title)}</a></h3>
+    <div class="note" style="display:flex;gap:6px;align-items:center;position:relative;z-index:2">${w?`<i class="cd" style="background:${esc(cat(w.cat).color)}"></i><a href="#work-${esc(w.id)}">${esc(w.name)}</a>`:''}</div>
+    ${compact?'':`<p class="csum">${esc(k.summary)}</p>`}
+    <div class="cm3"><span><b class="num">${st.hyp}</b>仮説</span><span><b class="num">${st.evs}</b>根拠</span><span><b class="num">${st.cm}</b>コメント</span><span class="ml">${heatBar(lv)}</span></div>
+  </article>`;
+}
+
+/* ============================ sidebars ============================ */
+function trendTags(n=12){const m={};liveT().forEach(t=>{const w=(t.likes+ccount(t.id)*5)/Math.pow((now()-t.created)/3600000+3,.6);t.tags.forEach(g=>m[g]=(m[g]||0)+w)});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+function hotWorks(n=6){return db.works.map(w=>{const ts=liveT().filter(t=>t.work===w.id);return{w,n:ts.length,s:ts.reduce((a,t)=>a+score(t,'hot'),0)}}).filter(x=>x.n).sort((a,b)=>b.s-a.s).slice(0,n)}
+function pts(uid){const ts=db.threads.filter(t=>t.author===uid&&!t.deleted&&!t.anon),cs=db.comments.filter(c=>c.author===uid&&live(c)&&!c.anon);return ts.length*20+cs.length*5+ts.reduce((a,t)=>a+t.likes,0)+cs.reduce((a,c)=>a+c.likes,0)*2}
+function level(p){const L=[[0,'ビギナー'],[100,'考察者'],[400,'熟練考察者'],[1000,'上級考察者'],[2500,'伝説の考察者']];let i=0;while(i<L.length-1&&p>=L[i+1][0])i++;return{name:L[i][1],next:L[i+1]?.[0],cur:L[i][0]}}
+const panelTrend=()=>`<section class="panel"><h3>${I('trending-up','color:var(--tl)')}トレンド<a href="#trend">もっと見る</a></h3><div class="kw">${trendTags(10).map(([g],i)=>`<a href="#search" data-act="tagsearch" data-tag="${esc(g)}">#${esc(g)}</a>`).join('')}</div></section>`;
+const panelDisc=()=>!db.comments.some(live)?`<section class="panel"><h3>${I('messages-square','color:var(--mu)')}盛り上がっている議論</h3><p class="note" style="margin:0">まだコメントはありません。最初の一言が、議論のはじまりになります。</p></section>`:`<section class="panel"><h3>${I('messages-square','color:var(--mu)')}盛り上がっている議論</h3>${[...liveT()].sort((a,b)=>db.comments.filter(c=>c.tid===b.id&&now()-c.created<3*1440*M).length-db.comments.filter(c=>c.tid===a.id&&now()-c.created<3*1440*M).length||score(b,'hot')-score(a,'hot')).slice(0,4).map(t=>`<a class="rl" href="#thread-${esc(t.id)}"><span class="num" style="color:var(--ac);font-weight:600;min-width:22px">${ccount(t.id)}</span><span><span class="tt">${esc(t.title)}</span><small>${esc(work(t.work)?.name||cat(t.cat).name)}</small></span></a>`).join('')}</section>`;
+const panelCases=()=>`<section class="panel"><h3>${I('fingerprint','color:#E5A84B')}注目の未解決の謎<a href="#cases">一覧</a></h3>${[...db.cases].sort((a,b)=>caseStats(b).heat-caseStats(a).heat).slice(0,3).map(k=>`<a class="rl" href="#case-${esc(k.id)}"><span class="en" style="color:var(--tl);font-size:12px;min-width:62px;padding-top:1px">${caseNo(k)}</span><span><span class="tt">${esc(k.title)}</span><small>${heatBar(heatLv(caseStats(k).heat))}</small></span></a>`).join('')}</section>`;
+const panelWorks=()=>`<section class="panel"><h3>${I('flask-conical','color:var(--mu)')}人気の作品</h3>${[...db.works].sort((a,b)=>b.members-a.members).slice(0,5).map(w=>`<a class="rl" href="#work-${esc(w.id)}" style="align-items:center"><span style="width:34px;height:34px;border-radius:7px;overflow:hidden;flex:none">${cover(w,68,68)}</span><span><span class="tt">${esc(w.name)}</span><small>${fmt(w.members)}人が参加</small></span></a>`).join('')}</section>`;
+const panelUsers=()=>`<section class="panel"><h3>${I('award','color:var(--mu)')}人気の考察者</h3>${db.users.filter(u=>!u.official).map(u=>({u,p:pts(u.id)})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p).slice(0,5).map(x=>`<a class="rl" href="#user-${esc(x.u.id)}" style="align-items:center">${avatar(x.u,30)}<span style="flex:1"><span class="tt">${esc(x.u.name)}</span><small>${level(x.p).name}</small></span><span class="num note">${fmt(x.p)}pt</span></a>`).join('')||'<p class="note" style="margin:0">まだいません。最初の考察者になろう。</p>'}</section>`;
+function rail(){
+  $('#rail').innerHTML=`<a class="btn pr" href="#new" style="min-height:46px;font-size:15px">${I('pen-line')}考察を投稿する</a>${panelTrend()}${panelDisc()}${panelCases()}${panelWorks()}${panelUsers()}
+  <div class="rfoot">NEXUS — すべての謎に、考察を。<br>プロトタイプ版：認証・DBはモックで、データはこのブラウザ内に保存されます。${db.mode==='sample'?'現在は架空のサンプルデータを表示中です。':'現在は「公開初日の状態」を表示中です（運営の投稿のみ）。'}<br><button data-act="dataset" style="color:var(--mu);text-decoration:underline;min-height:32px;margin-right:12px">${db.mode==='sample'?'公開初日の状態に切り替え':'サンプルデータに切り替え'}</button><button data-act="reset" style="color:var(--mu);text-decoration:underline;min-height:32px">デモデータを初期化</button></div>`;
+}
+function lnav(key){
+  const items=[['home','home','ホーム'],['trending','flame','急上昇'],['latest','clock','新着'],['cases','fingerprint','未解決の謎'],['map','network','考察マップ'],['ranking','trophy','ランキング'],['bookmarks','bookmark','ブックマーク']];
+  $('#lnav').innerHTML=`<a class="logo" href="#home" aria-label="NEXUS ホーム">${logoMark(30)}<span><b>NEXUS</b><small>考察コミュニティ</small></span></a>
+  ${items.map(([k,ic,l])=>`<a class="nv${key===k?' on':''}" href="#${k}">${I(ic)}${l}${k==='bookmarks'&&db.s.bm.length?`<span class="ct num">${db.s.bm.length}</span>`:''}${k==='cases'?`<span class="ct num">${db.cases.length}</span>`:''}</a>`).join('')}
+  <div class="nh">カテゴリー</div>
+  ${db.categories.map(c=>`<a class="nv${key==='cat-'+c.id?' on':''}" href="#cat-${esc(c.id)}"><i class="cd" style="background:${esc(c.color)}"></i>${esc(c.name)}</a>`).join('')}
+  <div class="lfoot"><a class="nv${key==='me'?' on':''}" href="#me">${I('user')}マイページ</a></div>`;
+}
+const logoMark=s=>`<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--sf)" stroke="var(--ln2)"/><path d="M9 22 16 9l7 13M9 22h14" fill="none" stroke="var(--mu)" stroke-width="1.4"/><circle cx="16" cy="9" r="3" fill="var(--ac)"/><circle cx="9" cy="22" r="2.6" fill="var(--tl)"/><circle cx="23" cy="22" r="2.6" fill="var(--ink)"/></svg>`;
+
+/* ============================ views ============================ */
+const V={};
+const prompts=['あなたが「一番震えた伏線回収」は？','ラストの解釈が人によって割れる作品といえば？','“実は黒幕なのでは”と疑っているキャラクターは？','タイトルの意味が後からわかって鳥肌が立った作品は？','2回目に観て初めて気づいた演出は？','この先の展開、ひとつだけ予言するなら？','エンディング後に残った最大の謎は？'];
+function banner(){
+  const r=rng('nexus-banner'),W=420,H=170,n=22;
+  const P=[...Array(n)].map((_,i)=>[40+r()*(W-60),14+r()*(H-28)]);
+  let L='';P.forEach((p,i)=>P.slice(i+1).forEach(q=>{const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<92)L+=`<line x1="${p[0].toFixed(0)}" y1="${p[1].toFixed(0)}" x2="${q[0].toFixed(0)}" y2="${q[1].toFixed(0)}" stroke="var(--ln2)" stroke-width="1"/>`}));
+  const hub=P[7];
+  const N=P.map((p,i)=>`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="${i===7?6:i%6===0?4:2.6}" fill="${i===7?'var(--ac)':i%6===0?'var(--tl)':'var(--mu)'}" ${i===7||i%6===0?'':'opacity=".55"'} ${i%6===0&&i!==7?'class="pulse"':''}/>`).join('');
+  const st=liveT(),ac=db.comments.filter(c=>now()-c.created<1440*M).length;
+  return `<section class="bn">
+    <div class="bnt"><span class="eb">${I('radar','width:14px;height:14px')}NEXUS COMMUNITY</span><h1>すべての謎に、考察を。</h1><p>アニメ・漫画・映画・ドラマ・ゲーム・都市伝説。<br>あらゆる謎を、ここにいる全員で解き明かす考察コミュニティ。</p>
+    <div class="bns"><span><b class="num">${db.cases.length}</b>考察テーマ</span><span><b class="num">${fmt(st.length)}</b>考察</span><span><b class="num">${fmt(ac+st.filter(t=>now()-t.created<1440*M).length)}</b>今日の書き込み</span></div></div>
+    <svg class="bng" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${L}<circle cx="${hub[0].toFixed(0)}" cy="${hub[1].toFixed(0)}" r="22" fill="none" stroke="var(--ac)" stroke-opacity=".35"/><circle cx="${hub[0].toFixed(0)}" cy="${hub[1].toFixed(0)}" r="40" fill="none" stroke="var(--ac)" stroke-opacity=".15"/>${N}</svg>
+  </section>`;
+}
+const homeCss=`<style>
+.bn{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);border:1px solid var(--ln);border-radius:14px;background:var(--sf);overflow:hidden;min-height:176px;margin-top:2px}
+.bnt{padding:22px 24px;position:relative;z-index:1}
+.bn h1{margin:10px 0 6px;font-size:clamp(23px,2.5vw,31px);white-space:nowrap;line-height:1.2;font-weight:700;letter-spacing:.02em}
+.bn p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.7}
+.bns{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--mu)}
+.bns b{display:block;font-size:18px;color:var(--ink);font-weight:600;line-height:1.2}
+.bng{width:100%;height:100%;min-height:176px}
+.pulse{animation:pl 3.2s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+@media(max-width:700px){.bn{grid-template-columns:minmax(0,1fr)}.bng{position:absolute;inset:0;opacity:.45}.bnt{padding:18px}}
+.dq{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;border:1px solid var(--ln);border-radius:12px;background:linear-gradient(90deg,var(--acs),transparent 60%)}
+.dq b{font-weight:600;font-size:15px}
+.dq .eb{color:var(--ac)}
+.cs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
+.cs>*{scroll-snap-align:start}
+@media(max-width:860px){.cs{grid-auto-columns:78%}}
+.wk{display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.wt{scroll-snap-align:start;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--sf);transition:border-color .15s,transform .15s}
+.wt:hover{border-color:var(--ln2);transform:translateY(-2px)}
+.wt .cv{height:72px}.wt .cv svg{display:block;width:100%;height:100%}
+.wt div.b{padding:8px 10px 10px;font-size:13.5px;font-weight:600;line-height:1.4}
+.wt small{display:block;font-weight:400;color:var(--mu);font-size:11.5px;margin-top:2px}
+</style>`;
+const caseCss=`<style>
+.cc{position:relative;display:flex;flex-direction:column;gap:6px;border:1px solid var(--ln);border-radius:12px;padding:15px 16px;background:var(--sf);transition:border-color .15s,background .15s}
+.cc:hover{border-color:var(--ln2);background:color-mix(in srgb,var(--hv) 45%,var(--sf))}
+.cch{display:flex;align-items:center;gap:8px}
+.cno{font-size:12.5px;font-weight:600;color:var(--tl);letter-spacing:.06em}
+.cst{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:5px;padding:0 7px;line-height:20px}
+.cc h3{margin:2px 0 0;font-size:16px;line-height:1.45;font-weight:600}
+.cc h3 a::after{content:"";position:absolute;inset:0}
+.csum{margin:2px 0 0;color:var(--mu);font-size:13.5px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cm3{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:8px;border-top:1px solid var(--ln);font-size:12px;color:var(--mu);flex-wrap:wrap}
+.cm3 b{color:var(--ink);font-size:15px;margin-right:3px;font-weight:600}
+.cm3 .ml{margin-left:auto}
+.heat{display:inline-flex;gap:2px;vertical-align:middle}.heat i{width:10px;height:5px;border-radius:1px;background:var(--hv)}.heat i.on{background:var(--ac)}
+</style>`;
+function feedBlock(key,dflt,arr){
+  const tab=ui[key+'Tab']||dflt,typ=ui[key+'Type']||'',lim=ui[key+'Lim']||12;
+  let a=arr;if(typ)a=a.filter(t=>t.type===typ);
+  a=tab==='follow'?sortT(a.filter(t=>db.s.follow.includes(t.work)||db.s.joined.includes(t.work)),'new'):sortT(a,tab);
+  return `<div class="tabs" role="tablist">${[['all','人気の考察'],['new','新着の考察'],['hot','急上昇'],['follow','参加中のコミュニティ']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" data-act="ftab" data-key="${key}" data-k="${k}">${l}</button>`).join('')}</div>
+  <div class="fl">${[['','すべて'],...Object.entries(TY).map(([k,v])=>[k,v.l])].map(([k,l])=>`<button class="fc${typ===k?' on':''}" data-act="ftype" data-key="${key}" data-k="${k}">${k?`<i class="cd" style="background:${TY[k].c};border-radius:50%"></i>`:''}${l}</button>`).join('')}</div>
+  ${tab==='follow'&&!a.length?`<div class="feed"><p class="empty">作品のコミュニティに参加すると、ここに新着が届きます。</p></div>`:feed(a.slice(0,lim))}
+  ${a.length>lim?`<div class="more2"><button class="btn" data-act="more" data-key="${key}">さらに読み込む</button></div>`:''}`;
+}
+V.home=()=>{
+  const d=new Date(),p=prompts[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%prompts.length];
+  return homeCss+caseCss+banner()+`
+  <div class="dq"><span class="eb">${I('sparkles','width:14px;height:14px')}TODAY'S QUESTION</span><b>${esc(p)}</b><a class="btn sm pr" href="#new" data-act="promptpost" data-p="${esc(p)}" style="margin-left:auto">ひとこと書く</a></div>
+  <div class="sec"><h2>${I('fingerprint')}注目の考察テーマ</h2><a href="#cases">すべての謎 ${I('chevron-right','width:15px;height:15px')}</a></div>
+  <div class="cs">${[...db.cases].sort((a,b)=>caseStats(b).heat-caseStats(a).heat).slice(0,5).map(k=>caseCard(k)).join('')}</div>
+  <div class="sec"><h2>${I('flask-conical')}盛り上がっている作品</h2></div>
+  <div class="wk">${hotWorks(8).map(x=>`<a class="wt" href="#work-${esc(x.w.id)}"><div class="cv">${cover(x.w,300,144)}</div><div class="b">${esc(x.w.name)}<small>${esc(cat(x.w.cat).name)} ・ ${x.n}スレ</small></div></a>`).join('')}</div>
+  <p class="note" style="margin:8px 0 0">作品カバーは権利フリーの自動生成プレースホルダーです。</p>
+  <div class="sec" style="margin-bottom:4px"><h2>${I('layers')}考察フィード</h2></div>
+  ${feedBlock('home','all',liveT())}`;
+};
+const listPage=(title,sub,tab)=>()=>`<div class="ph"><h1>${title}</h1><p>${sub}</p></div>${feedBlock(tab,tab==='trending'?'hot':'new',liveT())}`;
+V.trending=()=>{ui.trendingTab=ui.trendingTab||'hot';return listPage('急上昇','いま勢いのある考察。共感・コメント・閲覧の伸びから算出しています。','trending')()};
+V.latest=()=>{ui.latestTab=ui.latestTab||'new';return listPage('新着','投稿されたばかりの考察。最初のコメントを書くチャンスです。','latest')()};
+V.bookmarks=()=>{if(!me())return `<div class="ph"><h1>ブックマーク</h1><p>ログインすると、気になる考察を保存して後から読み返せます。</p></div><a class="btn pr" href="#login">ログイン / 新規登録</a>`;const a=liveT().filter(t=>db.s.bm.includes(t.id));return `<div class="ph"><h1>ブックマーク</h1><p>保存した考察 ${a.length}件</p></div>${a.length?feed(a):'<div class="feed"><p class="empty">投稿カードの保存アイコンから、考察をブックマークできます。</p></div>'}`};
+
+V.cases=()=>{
+  const f=ui.caseCat||'',srt=ui.caseSort||'heat';
+  let a=db.cases.filter(k=>!f||cat(work(k.work)?.cat).id===f);
+  a=[...a].sort((x,y)=>srt==='heat'?caseStats(y).heat-caseStats(x).heat:srt==='hyp'?caseStats(y).hyp-caseStats(x).hyp:x.no-y.no);
+  return caseCss+`<div class="ph"><span class="eb">${I('fingerprint','width:14px;height:14px')}UNSOLVED CASES</span><h1 style="margin-top:8px">未解決の謎</h1><p>作品に残された謎を「考察テーマ」として登録し、仮説と根拠を集めて、みんなで解き明かす場所です。</p></div>
+  <div class="fl" style="padding-top:0">${[['','すべて'],...db.categories.map(c=>[c.id,c.name])].map(([k,l])=>`<button class="fc${f===k?' on':''}" data-act="casecat" data-k="${k}">${l}</button>`).join('')}</div>
+  <div class="tabs" style="margin-bottom:14px">${[['heat','議論が活発'],['hyp','仮説が多い'],['no','登録順']].map(([k,l])=>`<button class="${srt===k?'on':''}" data-act="casesort" data-k="${k}">${l}</button>`).join('')}</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px">${a.map(k=>caseCard(k)).join('')||'<p class="empty">このカテゴリーの考察テーマはまだありません</p>'}</div>
+  <div class="panel" style="margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:220px"><b>新しい謎を考察テーマに登録したい？</b><br><span class="note">「謎・疑問」タイプで投稿し、コメントが集まったものが考察テーマ候補になります（登録審査はモック）。</span></span><a class="btn" href="#new" data-act="prefill" data-type="mys">謎を投稿する</a></div>`;
+};
+
+/* ---------- investigation map ---------- */
+function nodesOf(k){
+  const N=[{id:'root',kind:'mys',label:k.title,text:k.summary}],E=[];
+  k.hyps.forEach(h=>{N.push({id:h.id,kind:'hyp',label:h.label,text:'',sup:h.sup,thread:h.thread,parent:'root'});E.push(['root',h.id]);h.ev.forEach(e=>{N.push({id:e.id,kind:e.k==='c'?'cnt':'evi',label:e.label,text:e.text,thread:e.thread,parent:h.id});E.push([h.id,e.id])})});
+  return {N,E};
+}
+function drawMap(svg){
+  const k=kase(ui.mapCase);if(!k||!svg)return;
+  const W=Math.max(300,svg.clientWidth||600),narrow=W<560,H=narrow?Math.round(W*1.18):500;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  const {N,E}=nodesOf(k),cx=W/2,cy=H/2,mn=Math.min(W,H);
+  const R1=mn*(narrow?.25:.27),R2=mn*(narrow?.2:.2),hs=N.filter(n=>n.kind==='hyp');
+  const pos={root:[cx,cy]};
+  hs.forEach((h,i)=>{const a=(-90+i*360/hs.length)*Math.PI/180;pos[h.id]=[cx+Math.cos(a)*R1*(narrow?1:1.25),cy+Math.sin(a)*R1];
+    const ch=N.filter(n=>n.parent===h.id),sp=narrow?40:34;ch.forEach((e,j)=>{const b=a+((j-(ch.length-1)/2)*sp)*Math.PI/180;pos[e.id]=[pos[h.id][0]+Math.cos(b)*R2*(narrow?1:1.3),pos[h.id][1]+Math.sin(b)*R2]})});
+  const sel=ui.mapSel||'root',sn=N.find(n=>n.id===sel)||N[0];
+  const linked=new Set([sel]);E.forEach(([a,b])=>{if(a===sel)linked.add(b);if(b===sel)linked.add(a)});
+  const col={mys:'#E5A84B',hyp:'#8B7CF6',evi:'#39C6B5',cnt:'#E46FA5'};
+  const cut=(s,n)=>[...s].length>n?[...s].slice(0,n).join('')+'…':s;
+  const ml=narrow?7:11;
+  let s=E.map(([a,b])=>{const on=linked.has(a)&&linked.has(b)&&(a===sel||b===sel);const kb=N.find(n=>n.id===b).kind;return `<line x1="${pos[a][0].toFixed(1)}" y1="${pos[a][1].toFixed(1)}" x2="${pos[b][0].toFixed(1)}" y2="${pos[b][1].toFixed(1)}" stroke="${on?col[kb]:'var(--ln2)'}" stroke-width="${on?2:1.2}" ${kb==='cnt'?'stroke-dasharray="4 4"':''}/>`}).join('');
+  s+=N.map(n=>{const [x,y]=pos[n.id],r=n.kind==='mys'?(narrow?26:32):n.kind==='hyp'?(narrow?15:18):(narrow?9:11),c=col[n.kind],isS=n.id===sel,dim=!linked.has(n.id)&&sel!=='root';
+    const lab=n.kind==='mys'?`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" fill="#0D1017" font-weight="700" font-family="Space Grotesk,sans-serif">${caseNo(k).replace('CASE ','#')}</text>`:(n.kind!=='hyp'&&!(isS||(sel!=='root'&&linked.has(n.id))))?'':`<text x="${x}" y="${y+r+14}" text-anchor="middle" font-size="${n.kind==='hyp'?12:11}" ${n.kind==='hyp'?'font-weight="600"':''} fill="${n.kind==='hyp'?'var(--ink)':'var(--mu)'}">${esc(cut(n.label,ml))}</text>`;
+    return `<g class="nd" data-act="node" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(TY[n.kind].l)}：${esc(n.label)}" style="opacity:${dim?.4:1}"><title>${esc(n.label)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r+10}" fill="transparent"/>${isS?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r+6}" fill="none" stroke="${c}" stroke-opacity=".5"/>`:''}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${n.kind==='mys'||isS?c:'var(--sf)'}" stroke="${c}" stroke-width="2"/>${n.kind==='hyp'&&!isS?`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="${narrow?9.5:11}" fill="${c}" font-family="Space Grotesk,sans-serif" font-weight="600">${n.sup}%</text>`:''}${lab}</g>`}).join('');
+  if(!hs.length)s+=`<text x="${cx}" y="${cy+(narrow?62:74)}" text-anchor="middle" font-size="13" fill="var(--mu)">まだ仮説がありません。最初の仮説を投稿しよう</text>`;
+  svg.innerHTML=s;
+  const d=$('#nodeinfo');if(d){
+    const t=sn.thread&&db.threads.find(x=>x.id===sn.thread&&!x.deleted),par=sn.parent&&sn.parent!=='root'?N.find(n=>n.id===sn.parent):null;
+    d.innerHTML=`${typeL(sn.kind)}<h3 style="margin:10px 0 6px;font-size:17px;line-height:1.45">${esc(sn.label)}</h3>
+    ${sn.kind==='hyp'?`<div class="note">支持率（投票・モック）</div><div style="display:flex;align-items:center;gap:10px;margin:4px 0 10px"><span style="flex:1;height:6px;border-radius:3px;background:var(--hv)"><span style="display:block;height:100%;width:${sn.sup}%;background:var(--ac);border-radius:3px"></span></span><b class="num">${sn.sup}%</b></div><div class="note">根拠 ${N.filter(n=>n.parent===sn.id&&n.kind==='evi').length}件 ・ 反論 ${N.filter(n=>n.parent===sn.id&&n.kind==='cnt').length}件</div>`:''}
+    ${par?`<p class="note" style="margin:0 0 6px">関連する仮説：${esc(par.label)}</p>`:''}
+    ${sn.text?`<p style="margin:6px 0 0;font-size:14px;color:var(--mu);line-height:1.7">${esc(sn.text)}</p>`:''}
+    <div style="display:grid;gap:8px;margin-top:14px">
+      ${t?`<a class="btn sm" href="#thread-${esc(t.id)}">${I('file-text')}元の投稿を読む</a>`:''}
+      ${sn.kind==='mys'?`<a class="btn sm pr" href="#new" data-act="prefill" data-case="${esc(k.id)}" data-type="hyp">${I('lightbulb')}仮説を投稿する</a>`:sn.kind==='hyp'?`<a class="btn sm pr" href="#new" data-act="prefill" data-case="${esc(k.id)}" data-hyp="${esc(sn.id)}" data-type="evi">${I('link')}この仮説に根拠を追加</a><a class="btn sm" href="#new" data-act="prefill" data-case="${esc(k.id)}" data-hyp="${esc(sn.id)}" data-type="cnt">${I('git-branch')}反論・別解釈を書く</a>`:''}
+    </div>`;icons();
+  }
+}
+let mapRO;
+function mapView(k,head){
+  ui.mapCase=k.id;
+  const st=caseStats(k),w=work(k.work);
+  return caseCss+`<style>.mw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}@media(min-width:1560px){.mw{grid-template-columns:minmax(0,1fr) 270px}}
+  .mapb{border:1px solid var(--ln);border-radius:12px;background:var(--sf);background-image:radial-gradient(var(--ln) 1px,transparent 1px);background-size:22px 22px;overflow:hidden;position:relative}
+  #msvg{display:block;width:100%}
+  .nd{cursor:pointer}.nd:hover circle:nth-child(2),.nd:focus-visible circle:nth-child(2){stroke-width:3}.nd:focus{outline:none}
+  .lg{display:flex;gap:12px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--ln);font-size:12px;color:var(--mu)}
+  .lg span{display:inline-flex;align-items:center;gap:5px}.lg i{width:9px;height:9px;border-radius:50%}
+  #nodeinfo{border:1px solid var(--ln);border-radius:12px;background:var(--sf);padding:16px}</style>
+  ${head}
+  <div class="mw"><div class="mapb"><svg id="msvg" role="img" aria-label="${esc(caseNo(k))}の考察マップ"></svg>
+  <div class="lg"><span><i style="background:#E5A84B"></i>未解決の謎</span><span><i style="background:#8B7CF6"></i>仮説</span><span><i style="background:#39C6B5"></i>根拠</span><span><i style="background:#E46FA5"></i>反論（点線）</span><span style="margin-left:auto"><span class="mock">簡易モック</span></span></div></div>
+  <aside id="nodeinfo"></aside></div>
+  <div class="sec"><h2>${I('files')}このテーマの投稿</h2><span class="more note">${st.ts.length}件</span></div>
+  ${feed(sortT(st.ts,'all'))}`;
+}
+function caseHead(k){const st=caseStats(k),w=work(k.work);return `<div class="ph"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="#cases" class="note" style="display:inline-flex;gap:4px;align-items:center">${I('arrow-left','width:14px;height:14px')}未解決の謎</a><span class="en cno" style="font-size:13px;color:var(--tl);font-weight:600;letter-spacing:.06em">${caseNo(k)}</span><span class="cst" style="--c:${statusC[k.status]};font-size:11.5px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:5px;padding:0 7px;line-height:20px">${esc(k.status)}</span></div>
+  <h1 style="margin-top:8px">${esc(k.title)}</h1><p>${esc(k.summary)}</p>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mu);align-items:center">${w?`<a href="#work-${esc(w.id)}" style="display:inline-flex;gap:6px;align-items:center;color:var(--ink)"><i class="cd" style="background:${esc(cat(w.cat).color)}"></i>${esc(w.name)}</a>`:''}<span><b class="num" style="color:var(--ink)">${st.hyp}</b> 仮説</span><span><b class="num" style="color:var(--ink)">${st.evs}</b> 根拠</span><span><b class="num" style="color:var(--ink)">${st.cm}</b> コメント</span><span>議論の活発さ ${heatBar(heatLv(st.heat))}</span></div></div>`}
+V.case=id=>{const k=kase(id);if(!k)return V.nf();if(ui.mapCase!==id)ui.mapSel='root';return mapView(k,caseHead(k))};
+V.map=()=>{const k=kase(ui.mapCase)||db.cases[2]||db.cases[0];if(ui.mapCase!==k.id)ui.mapSel='root';return mapView(k,`<div class="ph"><span class="eb">${I('network','width:14px;height:14px')}INVESTIGATION MAP</span><h1 style="margin-top:8px">考察マップ</h1><p>謎・仮説・根拠・反論のつながりを可視化します。ノードをクリックすると詳細が表示されます。</p></div>
+  <div class="fl" style="padding-top:0;margin-bottom:10px">${db.cases.map(c=>`<button class="fc${c.id===k.id?' on':''}" data-act="mapcase" data-k="${c.id}"><span class="en" style="color:var(--tl)">${String(c.no).padStart(3,'0')}</span>${esc(c.title)}</button>`).join('')}</div>`)};
+
+V.ranking=()=>{
+  const m=ui.rk||'hot',per=ui.per||'all',lim={day:1440,week:10080,all:1e12}[per];
+  const arr=sortT(liveT().filter(t=>(now()-t.created)/M<=lim),m).slice(0,20),mx=Math.max(1,...arr.map(t=>score(t,m)));
+  return `<style>.rr{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 16px;border-top:1px solid var(--ln)}.rr:first-child{border:0}.rr:hover{background:color-mix(in srgb,var(--hv) 55%,var(--sf))}.rr .n{font:600 22px/1.1 "Space Grotesk",sans-serif;color:var(--mu);text-align:center;padding-top:2px}.rr:nth-child(-n+3) .n{color:var(--ac)}.rr h3{margin:4px 0;font-size:15.5px;line-height:1.5;font-weight:600}.rr h3 a::after{content:"";position:absolute;inset:0}.bar{height:3px;border-radius:2px;background:var(--hv);margin-top:8px}.bar i{display:block;height:100%;border-radius:2px;background:var(--ac)}</style>
+  <div class="ph"><h1>ランキング</h1><p>共感・コメント・閲覧の勢いから算出しています。</p></div>
+  <div class="tabs">${[['hot','急上昇'],['likes','いいね'],['comments','コメント'],['views','閲覧']].map(([k,l])=>`<button class="${m===k?'on':''}" data-act="rk" data-k="${k}">${l}</button>`).join('')}</div>
+  <div class="fl">${[['day','24時間'],['week','今週'],['all','全期間']].map(([k,l])=>`<button class="fc${per===k?' on':''}" data-act="per" data-k="${k}">${l}</button>`).join('')}</div>
+  <div class="feed">${arr.map((t,i)=>`<article class="rr"><span class="n">${i+1}</span><div><div class="pm"><span class="cat"><i class="cd" style="background:${esc(cat(t.cat).color)}"></i>${esc(cat(t.cat).name)}</span>${work(t.work)?`<span class="sep">/</span><span>${esc(work(t.work).name)}</span>`:''}${typeL(t.type)}</div><h3><a href="#thread-${esc(t.id)}">${esc(t.title)}</a></h3><div class="ps" style="margin-top:2px"><span class="num">${I('heart')}${fmt(t.likes)}</span><span class="num">${I('message-square')}${ccount(t.id)}</span><span class="num">${I('eye')}${fmt(t.views)}</span><span>${ago(t.created)}</span></div><div class="bar"><i style="width:${score(t,m)/mx*100}%"></i></div></div></article>`).join('')||'<p class="empty">この期間の投稿はまだありません</p>'}</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px">${panelWorks()}${panelUsers()}</div>`;
+};
+V.trend=()=>`<div class="ph"><h1>トレンド</h1><p>いまNEXUSで話題になっているキーワードと議論。</p></div><div style="display:grid;gap:14px">
+  <section class="panel"><h3>${I('trending-up','color:var(--tl)')}トレンドキーワード</h3>${trendTags(10).map(([g,v],i)=>`<a class="rl" href="#search" data-act="tagsearch" data-tag="${esc(g)}" style="align-items:center"><span class="num" style="color:${i<3?'var(--ac)':'var(--mu)'};font-weight:600;width:20px">${i+1}</span><span style="flex:1"><span class="tt">#${esc(g)}</span><small>${liveT().filter(t=>t.tags.includes(g)).length}件の考察</small></span>${I('chevron-right','color:var(--mu);width:16px')}</a>`).join('')}</section>
+  ${panelDisc()}${panelCases()}${panelWorks()}${panelUsers()}<section class="panel"><h3>${I('database','color:var(--mu)')}表示データ <span class="mock">プロトタイプ</span></h3><p class="note" style="margin:0 0 10px">${db.mode==='sample'?'架空のサンプルデータを表示中です。':'公開初日の状態（運営の投稿のみ）を表示中です。'}</p><button class="btn sm" data-act="dataset">${db.mode==='sample'?'公開初日の状態に切り替え':'サンプルデータに切り替え'}</button></section></div>`;
+
+V.cat=id=>{
+  const c=cat(id),ws=db.works.filter(w=>w.cat===c.id),ts=liveT().filter(t=>t.cat===c.id),ks=db.cases.filter(k=>work(k.work)?.cat===c.id);
+  return caseCss+`<div class="ph"><div style="display:flex;align-items:center;gap:10px"><span style="display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:color-mix(in srgb,${c.color} 16%,transparent);color:${c.color}">${I(c.icon)}</span><h1>${esc(c.name)}</h1></div><p>${ts.length}件の考察 ・ ${ws.length}のコミュニティ${c.note?`<br><span class="note">${esc(c.note)}</span>`:''}</p></div>
+  ${ws.length?`<div class="fl" style="padding-top:0">${ws.map(w=>`<a class="fc" href="#work-${esc(w.id)}">${esc(w.name)}<span class="num note">${liveT().filter(t=>t.work===w.id).length}</span></a>`).join('')}</div>`:''}
+  ${ks.length?`<div class="sec"><h2>${I('fingerprint')}このカテゴリーの未解決の謎</h2></div><div class="cs" style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;scrollbar-width:none">${ks.map(k=>caseCard(k,true)).join('')}</div>`:''}
+  <div class="sec"><h2>${I('layers')}考察</h2><a href="#new" data-act="prefill" data-cat="${esc(c.id)}">${I('pen-line','width:15px;height:15px')}このカテゴリーで投稿</a></div>
+  ${feedBlock('cat'+c.id,'hot',ts)}`;
+};
+
+V.work=id=>{
+  const w=work(id);if(!w)return V.nf();
+  const c=cat(w.cat),tab=ui.workTab?.[id]||'overview',ts=liveT().filter(t=>t.work===w.id),ks=db.cases.filter(k=>k.work===w.id),jn=db.s.joined.includes(w.id);
+  const members=w.members+(jn?1:0);
+  let body='';
+  if(tab==='overview'){
+    const tags={};ts.forEach(t=>t.tags.forEach(g=>tags[g]=(tags[g]||0)+1));
+    const ty={};ts.forEach(t=>ty[t.type]=(ty[t.type]||0)+1);
+    const top=sortT(ts,'all').slice(0,3);
+    const contrib={};ts.forEach(t=>{if(t.author&&!t.anon)contrib[t.author]=(contrib[t.author]||0)+3});db.comments.filter(x=>ts.some(t=>t.id===x.tid)&&x.author&&!x.anon&&live(x)).forEach(x=>contrib[x.author]=(contrib[x.author]||0)+1);
+    body=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px">
+      <section class="panel" style="grid-column:1/-1"><h3>${I('info','color:var(--mu)')}このコミュニティについて</h3><p style="margin:0;font-size:14.5px;line-height:1.8">${esc(w.desc)}</p></section>
+      <section class="panel"><h3>${I('pie-chart','color:var(--mu)')}投稿の内訳</h3>${Object.entries(TY).map(([k,v])=>`<div style="display:grid;grid-template-columns:6.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;margin:7px 0"><span style="display:inline-flex;gap:6px;align-items:center"><i class="cd" style="background:${v.c};border-radius:50%"></i>${v.l}</span><span style="height:6px;border-radius:3px;background:var(--hv)"><span style="display:block;height:100%;border-radius:3px;background:${v.c};width:${ts.length?(ty[k]||0)/ts.length*100:0}%"></span></span><span class="num note" style="text-align:right">${ty[k]||0}</span></div>`).join('')}</section>
+      <section class="panel"><h3>${I('hash','color:var(--mu)')}よく使われるタグ</h3><div class="kw">${Object.entries(tags).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([g,n])=>`<a href="#search" data-act="tagsearch" data-tag="${esc(g)}">#${esc(g)}<span class="num">${n}</span></a>`).join('')||'<span class="note">まだありません</span>'}</div></section>
+      <section class="panel"><h3>${I('users','color:var(--mu)')}このコミュニティの主な考察者</h3>${Object.entries(contrib).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([u])=>`<a class="rl" href="#user-${esc(u)}" style="align-items:center">${avatar(user(u),26)}<span class="tt">${esc(user(u).name)}</span></a>`).join('')||'<span class="note">まだいません</span>'}</section>
+    </div>
+    ${ks.length?`<div class="sec"><h2>${I('fingerprint')}未解決の謎</h2></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px">${ks.map(k=>caseCard(k)).join('')}</div>`:''}
+    <div class="sec"><h2>${I('star')}人気の考察</h2></div>${feed(top)}`;
+  }
+  if(tab==='board')body=`<div style="margin-top:6px">${feedBlock('w'+w.id,'hot',ts)}</div>`;
+  if(tab==='cases')body=ks.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:16px">${ks.map(k=>caseCard(k)).join('')}</div>`:`<div class="feed" style="margin-top:16px"><p class="empty">まだ考察テーマはありません。<br><a class="btn sm" href="#new" data-act="prefill" data-type="mys" data-work="${esc(w.name)}" data-cat="${esc(c.id)}" style="margin-top:10px">謎を投稿する</a></p></div>`;
+  if(tab==='evi'){const ev=sortT(ts.filter(t=>t.type==='evi'),'all');const nodes=ks.flatMap(k=>k.hyps.flatMap(h=>h.ev.filter(e=>e.k==='e').map(e=>({k,h,e}))));
+    body=`<div style="margin-top:16px">${ev.length?feed(ev):''}${nodes.length?`<div class="sec"><h2>${I('link')}マップに登録された根拠</h2></div><div class="feed">${nodes.map(({k,h,e})=>`<a class="pc" href="#case-${esc(k.id)}" data-act="selnode" data-case="${esc(k.id)}" data-node="${esc(e.id)}" style="display:block"><div class="pm">${typeL('evi')}<span class="en" style="color:var(--tl)">${caseNo(k)}</span><span>仮説：${esc(h.label)}</span></div><h3 style="font-size:15px">${esc(e.label)}</h3>${e.text?`<p class="pv">${esc(e.text)}</p>`:''}</a>`).join('')}</div>`:''}${!ev.length&&!nodes.length?'<div class="feed"><p class="empty">まだ根拠・伏線の投稿はありません</p></div>':''}</div>`}
+  if(tab==='map')body=ks.length?`<div style="margin-top:16px">${ks.map(k=>`<a class="panel" href="#case-${esc(k.id)}" style="display:flex;gap:14px;align-items:center;margin-bottom:10px">${I('network','color:var(--ac);width:22px;height:22px')}<span style="flex:1"><span class="en" style="color:var(--tl);font-size:12px">${caseNo(k)}</span><br><b>${esc(k.title)}</b><br><span class="note">仮説 ${k.hyps.length} ・ ノード ${nodesOf(k).N.length}</span></span>${I('chevron-right','color:var(--mu)')}</a>`).join('')}</div>`:'<div class="feed" style="margin-top:16px"><p class="empty">考察テーマが登録されると考察マップが作られます</p></div>';
+  return caseCss+`<style>.wh{border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--sf);margin-top:2px}.wh .cv{height:140px;position:relative}.wh .cv svg{display:block;width:100%;height:100%}.wh .cv span{position:absolute;right:10px;bottom:8px;font-size:11px;color:#fff;opacity:.7}.whb{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;padding:0 22px 18px;margin-top:-36px;position:relative}.wic{width:76px;height:76px;border-radius:12px;overflow:hidden;border:3px solid var(--sf);flex:none;background:var(--sf)}.wic svg{display:block;width:100%;height:100%}.whb h1{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.25}.wst{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin-top:4px}.wst b{color:var(--ink);font-weight:600}</style>
+  <section class="wh"><div class="cv">${cover(w,900,160)}<span>カバー画像（プレースホルダー）</span></div><div class="whb"><div class="wic">${cover({...w,id:w.id+'i'},120,120)}</div><div style="flex:1;min-width:200px"><a href="#cat-${esc(c.id)}" class="note" style="display:inline-flex;gap:6px;align-items:center"><i class="cd" style="background:${esc(c.color)}"></i>${esc(c.name)} のコミュニティ</a><h1>${esc(w.name)}</h1><div class="wst"><span><b class="num">${fmt(members)}</b> 参加者</span><span><b class="num">${ts.length}</b> 考察</span><span><b class="num">${ks.length}</b> 考察テーマ</span></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn${jn?'':' pr'}" data-act="join" data-id="${esc(w.id)}">${I(jn?'check':'user-plus')}${jn?'参加中':'コミュニティに参加'}</button><a class="btn" href="#new" data-act="prefill" data-cat="${esc(c.id)}" data-work="${esc(w.name)}">${I('pen-line')}投稿</a></div></div></section>
+  <div class="tabs" style="margin-top:12px">${[['overview','概要','info'],['board','掲示板','layers'],['cases','未解決の謎','fingerprint'],['evi','根拠・伏線','link'],['map','考察マップ','network']].map(([k,l,ic])=>`<button class="${tab===k?'on':''}" data-act="wtab" data-id="${esc(w.id)}" data-k="${k}">${I(ic,'width:16px;height:16px')}${l}</button>`).join('')}</div>${body}`;
+};
+
+V.thread=id=>{
+  const t=db.threads.find(x=>x.id===id);
+  if(!t||t.deleted)return `<div class="feed" style="margin-top:20px"><p class="empty">この投稿は削除されたか、存在しません。<br><a class="btn sm" href="#home" style="margin-top:12px">ホームへ戻る</a></p></div>`;
+  if(!ui.viewed.has(id)){ui.viewed.add(id);t.views++;save()}
+  const c=cat(t.cat),w=work(t.work),k=t.case&&kase(t.case),a=authorOf(t),mine=t.author&&t.author===db.s.me,liked=db.s.liked.includes(t.id),bm=db.s.bm.includes(t.id);
+  const cs=db.comments.filter(x=>x.tid===t.id).sort((x,y)=>x.created-y.created),num={};cs.forEach((x,i)=>num[x.id]=i+1);
+  const srt=ui.cSort||'old',roots=cs.filter(x=>!x.parent),ord=srt==='pop'?[...roots].sort((x,y)=>tLikes(y,cs)-tLikes(x,cs)):roots;
+  const hide=t.spoiler&&!db.s.showSpoil&&!ui.revealed.has(t.id);
+  const v=db.s.votes[t.id],base=db.mode==='sample'?{agree:Math.round(t.likes*.62)+3,hold:Math.round(t.likes*.22)+2,dis:Math.round(t.likes*.16)+1}:{agree:0,hold:0,dis:0};if(v)base[v]++;const tot=base.agree+base.hold+base.dis;
+  const st={};cs.filter(live).forEach(x=>{if(x.stance)st[x.stance]=(st[x.stance]||0)+1});
+  const top=[...cs].filter(x=>live(x)&&!x.hidden).sort((x,y)=>y.likes-x.likes)[0];
+  // evidence related
+  let evs=[];if(k){k.hyps.forEach(h=>{if(h.thread===t.id||t.type!=='hyp')h.ev.forEach(e=>{if(h.thread===t.id||e.thread===t.id||t.type==='mys'||t.type==='free')evs.push({h,e})})})}
+  evs=evs.slice(0,5);
+  const evT=liveT().filter(x=>x.id!==t.id&&x.type==='evi'&&(k?x.case===k.id:x.work===t.work)).slice(0,3);
+  const rel=liveT().filter(x=>x.id!==t.id).map(x=>({x,s:(x.case&&x.case===t.case?4:0)+(x.work===t.work?3:0)+x.tags.filter(g=>t.tags.includes(g)).length*2+(x.cat===t.cat?1:0)})).filter(o=>o.s>0).sort((p,q)=>q.s-p.s||q.x.likes-p.x.likes).slice(0,5).map(o=>o.x);
+  const cm=(x,dp)=>{
+    const kids=cs.filter(y=>y.parent===x.id),col=ui.collapsed.has(x.id),n=num[x.id];
+    if(x.deleted)return `<div class="cm" id="cm-${n}"><div class="ch"><span class="no num">${n}</span><span class="note">このコメントは削除されました</span></div>${kids.length?`<div class="kids${dp>=3?' flat':''}">${kids.map(y=>cm(y,dp+1)).join('')}</div>`:''}</div>`;
+    const ca=authorOf(x),own=x.author&&x.author===db.s.me,lk=db.s.liked.includes(x.id),hid=x.hidden&&!ui.revealed.has(x.id);
+    return `<div class="cm" id="cm-${n}">
+      <div class="ch">${avatar(ca,26)}<b>${userLink(x,t.id)}</b>${x.author&&x.author===t.author&&!x.anon&&!t.anon?'<span class="op">投稿者</span>':''}${x.stance?`<span class="stn s${esc(x.stance)}">${esc(x.stance)}</span>`:''}<span class="note">${ago(x.created)}</span><span class="no num">#${n}</span></div>
+      ${hid?`<div class="hidn">通報が一定数を超えたため一時的に非表示にしています。<button class="lk" data-act="showhidden" data-id="${esc(x.id)}">表示する</button></div>`:`<div class="cb">${fmtBody(x.body)}</div>`}
+      <div class="ca"><button class="ab${lk?' on':''}" data-act="likec" data-id="${esc(x.id)}" aria-pressed="${lk}">${I('heart')}<span class="num">${x.likes}</span></button><button class="ab" data-act="reply" data-id="${esc(x.id)}" data-n="${n}">${I('reply')}返信</button>${kids.length?`<button class="ab" data-act="collapse" data-id="${esc(x.id)}">${I(col?'chevron-down':'chevron-up')}${col?`返信${countDesc(x.id,cs)}件を表示`:'折りたたむ'}</button>`:''}<button class="ab" data-act="report" data-kind="comment" data-id="${esc(x.id)}" aria-label="通報">${I('flag')}</button>${own?`<button class="ab" data-act="delc" data-id="${esc(x.id)}" aria-label="削除">${I('trash-2')}</button>`:''}</div>
+      <div class="rbox" id="rb-${esc(x.id)}"></div>
+      ${kids.length&&!col?`<div class="kids${dp>=3?' flat':''}">${kids.map(y=>cm(y,dp+1)).join('')}</div>`:''}
+    </div>`;
+  };
+  return `<style>
+  .tg{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:740px}
+  .crumb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mu);margin:4px 0 14px}.crumb a:hover{color:var(--ink)}
+  .tt1{font-size:clamp(23px,3vw,30px);line-height:1.4;margin:10px 0 16px;font-weight:700;letter-spacing:.01em}
+  .aub{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--mu);flex-wrap:wrap}.aub b{color:var(--ink);font-weight:600}
+  .body{font-size:16.5px;line-height:2;margin:22px 0;overflow-wrap:anywhere;letter-spacing:.01em}
+  .timg{border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin:18px 0 6px}.timg svg,.timg img{display:block;width:100%;max-height:420px;object-fit:contain;background:#141a26}
+  .sp{background:var(--ink);color:transparent;border-radius:3px;padding:0 3px;cursor:pointer;transition:all .2s}.sp.on{background:var(--acs);color:inherit}
+  .qt{display:block;border-left:2px solid var(--ac);padding:2px 0 2px 14px;color:var(--mu);margin:6px 0}
+  .anc{color:var(--tl);font:inherit;font-weight:600}
+  .spg{border:1px dashed var(--ln2);border-radius:12px;padding:24px;text-align:center;margin:22px 0}
+  .acts{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+  .ab{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--mu);transition:background .15s,color .15s}
+  .ab:hover{background:var(--hv);color:var(--ink)}.ab.on{color:var(--ac)}.ab.on svg{fill:currentColor}
+  .acts .ab{border:1px solid var(--ln)}
+  .evb{border:1px solid color-mix(in srgb,var(--tl) 35%,var(--ln));border-radius:12px;padding:14px 16px;margin:20px 0;background:linear-gradient(180deg,var(--tls),transparent 70%)}
+  .evb h3{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:8px;color:var(--tl)}
+  .evr{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--ln);font-size:14px;line-height:1.55;align-items:flex-start}.evr:first-of-type{border:0}
+  .vote{margin:18px 0;border:1px solid var(--ln);border-radius:12px;padding:14px 16px;background:var(--sf)}
+  .vote h3{margin:0 0 10px;font-size:14px}
+  .vb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .vb button{min-height:44px;border-radius:8px;border:1px solid var(--ln);font-weight:600;font-size:13.5px;position:relative;overflow:hidden;background:var(--bg)}
+  .vb button.on{border-color:var(--ac);color:var(--ac)}.vb i{position:absolute;left:0;top:0;bottom:0;background:var(--acs)}.vb span{position:relative}
+  .ai{border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin:18px 0}
+  .ai h3{margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .cmps{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--sf)}
+  .cmps textarea{background:transparent;border:0;padding:4px 0;min-height:60px}
+  .cmps textarea:focus{border:0}
+  .stc{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+  .stc label{cursor:pointer}.stc input{position:absolute;opacity:0}.stc span{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:7px;border:1px solid var(--ln);font-size:12.5px;color:var(--mu)}.stc input:checked+span{color:var(--ink);border-color:var(--ac);background:var(--acs)}.stc input:focus-visible+span{outline:2px solid var(--ac)}
+  .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .cm{padding:12px 0 2px}
+  #cms>.cm{border-top:1px solid var(--ln)}
+  .kids{margin-left:12px;padding-left:16px;border-left:1px solid var(--ln2)}
+  .kids.flat{margin-left:0;padding-left:0;border:0}
+  .ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px}.ch b{font-weight:600}.ch a:hover{text-decoration:underline}
+  .no{margin-left:auto;color:var(--mu);font-size:12px}
+  .op{font-size:11px;font-weight:600;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:4px;padding:0 5px;line-height:18px}
+  .stn{font-size:11.5px;font-weight:600;padding:0 6px;border-radius:4px;line-height:19px;background:var(--hv);color:var(--mu)}
+  .stn.s賛成{color:#39C6B5;background:rgba(57,198,181,.12)}.stn.s反論{color:#E46FA5;background:rgba(228,111,165,.12)}.stn.s別解釈{color:#8B7CF6;background:rgba(139,124,246,.13)}
+  .cb{margin:4px 0 0 34px;font-size:15px;line-height:1.85;overflow-wrap:anywhere}
+  .ca{display:flex;gap:0;margin-left:26px;flex-wrap:wrap}.ca .ab{min-height:34px;font-size:12.5px;padding:0 8px}.ca .lucide{width:15px;height:15px}
+  .rbox{margin-left:34px}
+  .hidn{margin:6px 0 4px 34px;font-size:13.5px;color:var(--mu);border:1px dashed var(--ln2);padding:9px 12px;border-radius:8px}
+  .lk{color:var(--tl);font-weight:600;margin-left:6px}
+  .cm.flash>.cb{background:var(--acs);border-radius:6px;transition:background 1s}
+  @media(max-width:600px){.cb,.hidn,.rbox{margin-left:0}.ca{margin-left:-8px}.kids{margin-left:2px;padding-left:12px}.kids .kids .kids{margin-left:0;padding-left:0;border:0}}
+  </style>
+  <article class="tg">
+    <nav class="crumb"><a href="#home">ホーム</a>${I('chevron-right','width:13px;height:13px')}<a href="#cat-${esc(c.id)}">${esc(c.name)}</a>${w?`${I('chevron-right','width:13px;height:13px')}<a href="#work-${esc(w.id)}">${esc(w.name)}</a>`:''}</nav>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${typeL(t.type)}${k?`<a href="#case-${esc(k.id)}" class="mock en">${caseNo(k)}</a>`:''}${t.spoiler?`<span class="spw">${I('eye-off','width:13px;height:13px')}ネタバレを含む</span>`:''}</div>
+    <h1 class="tt1">${esc(t.title)}</h1>
+    <div class="aub">${avatar(a,38)}<div><b>${userLink(t,t.id)}</b>${a?` <span class="note">・ ${level(pts(a.id)).name}</span>`:''}<br><span class="num">${ago(t.created)} ・ 閲覧 ${fmt(t.views)}</span></div></div>
+    ${hide?`<div class="spg"><b style="color:#E5A84B">この投稿はネタバレを含みます</b><p class="note" style="margin:6px 0 14px">未視聴・未読の方はご注意ください。</p><button class="btn" data-act="revealthread" data-id="${esc(t.id)}">${I('eye')}内容を表示する</button></div>`:`${thumb(t)?`<figure class="timg" style="margin-bottom:0">${thumb(t)}</figure>${t.img?'<p class="note" style="margin:6px 0 0">サンプル画像（プレースホルダー）</p>':''}`:''}<div class="body">${fmtBody(t.body)}</div>`}
+    <div class="kw" style="margin-bottom:16px">${t.tags.map(g=>`<a href="#search" data-act="tagsearch" data-tag="${esc(g)}">#${esc(g)}</a>`).join('')}</div>
+    <div class="acts"><button class="ab${liked?' on':''}" data-act="like" data-id="${esc(t.id)}" aria-pressed="${liked}">${I('heart')}いいね <span class="num">${fmt(t.likes)}</span></button><button class="ab${bm?' on':''}" data-act="bm" data-id="${esc(t.id)}" aria-pressed="${bm}">${I('bookmark')}${bm?'保存済み':'保存'}</button><button class="ab" data-act="share" data-id="${esc(t.id)}">${I('share-2')}共有</button><button class="ab" data-act="report" data-kind="thread" data-id="${esc(t.id)}" style="margin-left:auto">${I('flag')}通報</button>${mine?`<button class="ab" data-act="delt" data-id="${esc(t.id)}">${I('trash-2')}削除</button>`:''}</div>
+    ${(evs.length||evT.length)?`<section class="evb"><h3>${I('link','width:16px;height:16px')}関連する根拠・伏線</h3>${evs.map(({h,e})=>`<a class="evr" href="#case-${esc(k.id)}" data-act="selnode" data-case="${esc(k.id)}" data-node="${esc(e.id)}">${typeL(e.k==='c'?'cnt':'evi')}<span><b style="font-weight:600">${esc(e.label)}</b><br><span class="note">仮説「${esc(h.label)}」に関連</span></span></a>`).join('')}${evT.map(x=>`<a class="evr" href="#thread-${esc(x.id)}">${typeL('evi')}<span><b style="font-weight:600">${esc(x.title)}</b><br><span class="note">${fmt(x.likes)} いいね ・ 投稿</span></span></a>`).join('')}${k?`<a class="btn sm" href="#case-${esc(k.id)}" style="margin-top:10px">${I('network')}${caseNo(k)} の考察マップを開く</a>`:''}</section>`:''}
+    <section class="vote"><h3>この考察、どう思う？</h3><div class="vb">${[['agree','納得'],['hold','保留'],['dis','異論あり']].map(([q,l])=>`<button class="${v===q?'on':''}" data-act="vote" data-id="${esc(t.id)}" data-k="${q}">${v?`<i style="width:${base[q]/tot*100}%"></i>`:''}<span>${l}${v?` <span class="num">${Math.round(base[q]/tot*100)}%</span>`:''}</span></button>`).join('')}</div>${v?'':'<p class="note" style="margin:8px 0 0">投票すると、みんなの納得度が表示されます。</p>'}</section>
+    <section class="ai"><h3>${I('sparkles','color:var(--ac);width:16px;height:16px')}議論の要点 <span class="mock">AI要約・モック</span></h3><p style="margin:0;font-size:14px;line-height:1.75">コメント${cs.filter(live).length}件。${Object.entries(st).map(([q,n])=>`${q}${n}件`).join('・')||'スタンス付きの意見はまだありません'}。${top?`最も共感を集めた意見は「${esc(plain(top.body).replace(/>>\d+\s*/,'').slice(0,56))}…」。`:''}</p><p class="note" style="margin:6px 0 0">現在は集計による仮表示です。将来的にAIによる要約・論点整理に置き換える想定です。</p></section>
+    <div class="row" style="margin-top:26px"><h2 style="margin:0;font-size:17px">コメント <span class="num" style="color:var(--mu)">${cs.filter(live).length}</span></h2><div class="tabs" style="border:0">${[['old','書き込み順'],['pop','共感順']].map(([q,l])=>`<button class="${srt===q?'on':''}" data-act="csort" data-k="${q}">${l}</button>`).join('')}</div></div>
+    ${composer(t.id,null)}
+    <div id="cms">${ord.map(x=>cm(x,0)).join('')||'<p class="empty">まだコメントはありません。最初の一言を書いてみよう。</p>'}</div>
+    <div class="sec"><h2>${I('git-fork')}関連する考察</h2></div>${feed(rel)}
+  </article>`;
+};
+const tLikes=(x,cs)=>x.likes+cs.filter(y=>y.parent===x.id).reduce((a,y)=>a+tLikes(y,cs),0);
+const countDesc=(id,cs)=>cs.filter(y=>y.parent===id).reduce((a,y)=>a+1+countDesc(y.id,cs),0);
+function composer(tid,parent,n){
+  const u=me();
+  return `<form class="cmps" data-form="comment" data-tid="${esc(tid)}" data-parent="${esc(parent||'')}">
+    <label for="cb-${esc(parent||tid)}" class="note">${parent?`#${n} に返信`:'意見・考察を書き込む'}</label>
+    <textarea id="cb-${esc(parent||tid)}" name="body" rows="${parent?2:3}" placeholder="${parent?'返信を書く…':'賛成？反論？新しい視点？　||ネタバレ|| は伏せ字、>>3 で3番にアンカー'}" required maxlength="2000"></textarea>
+    <div class="stc" role="radiogroup" aria-label="スタンス">${['賛成','反論','補足','別解釈'].map(s=>`<label><input type="radio" name="stance" value="${s}"><span>${s}</span></label>`).join('')}</div>
+    <div class="row"><label class="chk"><input type="checkbox" name="anon" ${u?'':'checked disabled'}>匿名${u?'':'（未ログイン）'}</label><div style="display:flex;gap:8px">${parent?`<button type="button" class="btn sm gh" data-act="cancelreply">キャンセル</button>`:''}<button class="btn sm pr" type="submit">${I('send','width:15px;height:15px')}書き込む</button></div></div>
+  </form>`;
+}
+
+V.new=()=>{
+  const u=me(),d=db.s.draft||{},pf=ui.prefill||{};ui.prefill=null;
+  const g=k=>pf[k]??d[k]??'';
+  const ty=g('type')||'hyp',selCat=g('cat')||'anime',cs=g('case');
+  return `<style>.nf{max-width:720px}.nf .l{display:block;font-weight:600;font-size:14px;margin:20px 0 7px}.nf .hint{font-size:12.5px;color:var(--mu);margin-top:5px}
+  .tys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:8px}.tys label{cursor:pointer;position:relative}.tys input{position:absolute;opacity:0}
+  .tys .tc{display:grid;gap:4px;height:100%;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);transition:border-color .15s}
+  .tys .tc b{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--c)}.tys .tc span{font-size:11.5px;color:var(--mu);line-height:1.5}
+  .tys input:checked+.tc{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--sf))}.tys input:focus-visible+.tc{outline:2px solid var(--ac)}
+  .c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:600px){.c2{grid-template-columns:minmax(0,1fr)}}
+  .sim{margin-top:8px;border:1px solid color-mix(in srgb,var(--ac) 40%,var(--ln));background:var(--acs);border-radius:8px;padding:10px 14px;font-size:13.5px}.sim a{color:var(--ac);font-weight:600}
+  .prev{border:1px solid var(--ln);border-radius:12px;padding:18px;margin-top:14px;font-size:16px;line-height:1.9;background:var(--sf)}
+  .up{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.up label.btn{cursor:pointer}#imgprev img{max-width:180px;max-height:120px;border-radius:8px;border:1px solid var(--ln);display:block}</style>
+  <form class="nf" data-form="post" id="pf">
+    <div class="ph"><h1>考察を投稿する</h1><p>あなたの気づきが、謎を解く鍵になる。下書きは自動保存されます。</p></div>
+    <span class="l">投稿タイプ</span>
+    <div class="tys">${Object.entries(TY).map(([k,v])=>`<label><input type="radio" name="type" value="${k}" ${ty===k?'checked':''}><span class="tc" style="--c:${v.c}"><b>${I(v.i,'width:15px;height:15px')}${v.l}</b><span>${v.d}</span></span></label>`).join('')}</div>
+    <div class="c2"><div><label class="l" for="f-cat">カテゴリー</label><select id="f-cat" name="cat">${db.categories.map(c=>`<option value="${esc(c.id)}" ${selCat===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+    <div><label class="l" for="f-work">作品名・テーマ</label><input type="text" id="f-work" name="work" list="wl" placeholder="例：水底のアトラス" value="${esc(g('work'))}" autocomplete="off"><datalist id="wl">${db.works.map(w=>`<option value="${esc(w.name)}">`).join('')}</datalist><div class="hint">未登録の作品は新しいコミュニティとして追加されます</div></div></div>
+    <div class="c2"><div><label class="l" for="f-case">関連する考察テーマ（任意）</label><select id="f-case" name="case"><option value="">なし</option>${db.cases.map(k=>`<option value="${esc(k.id)}" ${cs===k.id?'selected':''}>${caseNo(k)}：${esc(k.title)}</option>`).join('')}</select></div>
+    <div id="hypw"></div></div>
+    <label class="l" for="f-title">タイトル</label><input type="text" id="f-title" name="title" maxlength="80" placeholder="例：ラストの“二つ目の月”は現実だった説" value="${esc(g('title'))}" required><div id="sim"></div>
+    <label class="l" for="f-body">本文</label><textarea id="f-body" name="body" rows="9" maxlength="5000" placeholder="根拠となるシーンや描写を挙げると議論が深まります。&#10;||ここはネタバレ|| のように囲むと伏せ字に、>で始まる行は引用になります。" required>${esc(g('body'))}</textarea>
+    <div class="hint">||ネタバレ|| で伏せ字 ・ &gt; で引用 ・ 根拠を2〜3個挙げると共感されやすい傾向があります</div>
+    <span class="l">画像（任意）</span><div class="up"><label class="btn sm" for="f-img">${I('image-plus','width:16px;height:16px')}画像を選ぶ</label><input type="file" id="f-img" accept="image/*" hidden><div id="imgprev">${ui.upImg?`<img src="${esc(ui.upImg)}" alt="選択した画像">`:''}</div>${ui.upImg?'<button type="button" class="btn sm gh" data-act="rmimg">削除</button>':''}</div><div class="hint">スクリーンショット等は著作権に配慮し、引用の範囲でご利用ください（プロトタイプではブラウザ内に縮小保存）</div>
+    <label class="l" for="f-tags">タグ（スペース区切り・最大5つ）</label><input type="text" id="f-tags" name="tags" placeholder="伏線 ラストシーン 第8話" value="${esc(g('tags'))}">
+    <div style="display:grid;gap:2px;margin-top:16px"><label class="chk"><input type="checkbox" name="spoiler" ${g('spoiler')?'checked':''}>ネタバレを含む（一覧では本文をぼかします）</label><label class="chk"><input type="checkbox" name="anon" ${u?(d.anon?'checked':''):'checked disabled'}>匿名で投稿 ${u?`<span class="note">（オフで「${esc(u.name)}」として投稿）</span>`:'<span class="note">（未ログインのため匿名）</span>'}</label></div>
+    <div id="prev"></div>
+    <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><button class="btn pr" type="submit">${I('send')}投稿する</button><button class="btn" type="button" data-act="preview">プレビュー</button><button class="btn gh" type="button" data-act="cleardraft">下書きを消去</button></div>
+    <p class="note" style="margin-top:14px">投稿前チェック（モック）：NGワード・連続投稿（30秒）・重複を自動判定します。将来的にはAIによる不適切投稿の検知に置き換える想定です。</p>
+  </form>`;
+};
+function hypSelect(){
+  const f=$('#pf');if(!f)return;const k=kase(f.elements.case.value),ty=f.elements.type.value,box=$('#hypw');
+  if(!k||!(ty==='evi'||ty==='cnt')){box.innerHTML='';return}
+  const pre=ui.preHyp;ui.preHyp=null;
+  box.innerHTML=`<label class="l" for="f-hyp">どの仮説に関連しますか？</label><select id="f-hyp" name="hyp">${k.hyps.map(h=>`<option value="${esc(h.id)}" ${pre===h.id?'selected':''}>${esc(h.label)}</option>`).join('')}</select><div class="hint">考察マップに${ty==='evi'?'根拠':'反論'}ノードとして追加されます</div>`;
+}
+
+V.search=()=>{
+  const q=ui.q||'',f=ui.sf||{cat:'',type:'',sort:'rel'},tq=q.replace(/^#/,'').trim().toLowerCase();
+  let r=liveT().map(t=>{if(!tq)return{t,s:1};let s=0;const wn=(work(t.work)?.name||'').toLowerCase();if(t.title.toLowerCase().includes(tq))s+=5;if(t.tags.some(g=>g.toLowerCase()===tq))s+=6;else if(t.tags.some(g=>g.toLowerCase().includes(tq)))s+=3;if(wn.includes(tq))s+=4;if(t.body.toLowerCase().includes(tq))s+=2;s+=db.comments.filter(c=>c.tid===t.id&&live(c)&&c.body.toLowerCase().includes(tq)).length;return{t,s}}).filter(o=>o.s>0&&(!f.cat||o.t.cat===f.cat)&&(!f.type||o.t.type===f.type));
+  r=f.sort==='new'?r.sort((a,b)=>b.t.created-a.t.created):f.sort==='pop'?r.sort((a,b)=>score(b.t,'all')-score(a.t,'all')):r.sort((a,b)=>b.s-a.s||score(b.t,'all')-score(a.t,'all'));
+  const ws=tq?db.works.filter(w=>w.name.toLowerCase().includes(tq)):[],ks=tq?db.cases.filter(k=>(k.title+k.summary).toLowerCase().includes(tq)):[];
+  return caseCss+`<div class="ph"><h1>${q?`「${esc(q)}」の検索結果`:'検索'}</h1><p>${q?`${r.length}件の考察`:'作品名・キーワード・#タグで考察を探せます'}</p></div>
+  <form data-form="search" class="sbar" style="margin-bottom:12px"><i data-lucide="search"></i><input type="search" name="q" id="q2" value="${esc(q)}" placeholder="作品・謎・キーワード・#タグ" aria-label="検索キーワード"></form>
+  ${!q?`<div class="note" style="margin:6px 0 8px">トレンド</div><div class="kw">${trendTags(12).map(([g])=>`<a href="#search" data-act="tagsearch" data-tag="${esc(g)}">#${esc(g)}</a>`).join('')}</div>`:''}
+  ${ws.length?`<div class="fl"><span class="note" style="align-self:center">コミュニティ：</span>${ws.map(w=>`<a class="fc" href="#work-${esc(w.id)}">${I('flask-conical','width:14px;height:14px')}${esc(w.name)}</a>`).join('')}</div>`:''}
+  ${ks.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin:10px 0">${ks.map(k=>caseCard(k,true)).join('')}</div>`:''}
+  ${q?`<div class="fl">${[['','すべて'],...db.categories.map(c=>[c.id,c.name])].map(([k,l])=>`<button class="fc${f.cat===k?' on':''}" data-act="sf" data-k="cat" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="fl" style="padding-top:4px">${[['','全タイプ'],...Object.entries(TY).map(([k,v])=>[k,v.l])].map(([k,l])=>`<button class="fc${f.type===k?' on':''}" data-act="sf" data-k="type" data-v="${k}">${k?`<i class="cd" style="background:${TY[k].c};border-radius:50%"></i>`:''}${l}</button>`).join('')}</div>
+  <div class="tabs" style="margin-bottom:12px">${[['rel','関連度'],['new','新着'],['pop','人気']].map(([k,l])=>`<button class="${f.sort===k?'on':''}" data-act="sf" data-k="sort" data-v="${k}">${l}順</button>`).join('')}</div>
+  ${r.length?feed(r.map(o=>o.t),{hl:q.replace(/^#/,'')}):`<div class="feed"><p class="empty">見つかりませんでした。<br>この話題で最初の考察を投稿してみませんか？<br><a class="btn sm pr" style="margin-top:12px" href="#new" data-act="prefill" data-title="${esc(q)}">「${esc(q)}」で投稿する</a></p></div>`}
+  <p class="note" style="margin-top:16px">将来的には、AIによる「意味が近い考察」の推薦にも対応予定です（現在はキーワード一致）。</p>`:''}`;
+};
+
+function profile(u,self){
+  const p=pts(u.id),lv=level(p),ts=db.threads.filter(t=>t.author===u.id&&!t.deleted&&(self||!t.anon)),cs=db.comments.filter(c=>c.author===u.id&&live(c)&&(self||!c.anon));
+  return `<style>.idc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border:1px solid var(--ln);border-radius:14px;padding:20px 22px;background:var(--sf);position:relative;overflow:hidden;margin-top:2px}.idc::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:1px solid var(--ln2)}.idc h1{margin:0;font-size:clamp(21px,3vw,26px);line-height:1.25}.idn{font:600 12px/1 "Space Grotesk",sans-serif;color:var(--tl);letter-spacing:.06em}.pst{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--mu)}.pst b{display:block;font:600 19px/1.2 "Space Grotesk",sans-serif;color:var(--ink)}.lvb{height:4px;border-radius:2px;background:var(--hv);margin-top:12px;max-width:340px}.lvb i{display:block;height:100%;border-radius:2px;background:var(--ac)}@media(max-width:520px){.idc{grid-template-columns:minmax(0,1fr)}}</style>
+  <section class="idc">${avatar(u,72)}<div style="position:relative;z-index:1"><span class="idn">MEMBER ID · NX-${String(u.no||99).padStart(4,'0')}</span><h1 style="margin-top:6px">${esc(u.name)}</h1><p style="margin:4px 0 0;color:var(--mu);font-size:14px">${esc(u.bio||'自己紹介はまだありません')}</p>
+  <div class="pst"><div><b>${ts.length}</b>投稿</div><div><b>${cs.length}</b>コメント</div><div><b>${fmt(p)}</b>考察ポイント</div><div><b style="font-family:inherit;font-size:15px;padding-top:3px">${lv.name}</b>称号</div></div>
+  ${lv.next?`<div class="lvb"><i style="width:${(p-lv.cur)/(lv.next-lv.cur)*100}%"></i></div><p class="note" style="margin:5px 0 0">次の称号まであと ${lv.next-p}pt</p>`:''}
+  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">${self?`<button class="btn sm" data-act="editprof">${I('pencil','width:15px;height:15px')}プロフィール編集</button><button class="btn sm gh" data-act="logout">${I('log-out','width:15px;height:15px')}ログアウト</button>`:`<button class="btn sm pr" data-act="followuser">${I('user-plus','width:15px;height:15px')}フォロー</button><span class="mock" style="align-self:center">フォローは将来機能</span>`}</div></div></section>`;
+}
+V.user=id=>{const u=user(id);if(!u)return V.nf();if(u.id===db.s.me){location.hash='me';return''}return profile(u,false)+`<div class="sec"><h2>${I('layers')}${esc(u.name)}さんの考察</h2></div>${feed(sortT(db.threads.filter(t=>t.author===u.id&&!t.deleted&&!t.anon),'new'))}`};
+V.me=tab=>{
+  const u=me();
+  if(!u)return `<div style="max-width:480px;margin:40px auto;text-align:center"><div style="display:flex;justify-content:center">${logoMark(48)}</div><h1 style="font-size:24px;margin:14px 0 6px">NEXUSに参加する</h1><p style="color:var(--mu)">ログインすると、投稿履歴・保存・通知・考察ポイントが使えます。</p><a class="btn pr" href="#login" style="margin-top:12px">ログイン / 新規登録</a></div>`;
+  tab=tab||ui.meTab||'posts';
+  const tabs=[['posts','投稿'],['comments','コメント'],['bm','保存'],['likes','いいね'],['notifications','通知'],['settings','設定'],['admin','管理（モック）']];
+  let b='';
+  if(tab==='posts')b=feed(sortT(db.threads.filter(t=>t.author===u.id&&!t.deleted),'new'));
+  if(tab==='comments'){const cs=db.comments.filter(c=>c.author===u.id&&live(c)).sort((a,c)=>c.created-a.created);b=cs.length?`<div class="feed">${cs.map(c=>{const t=db.threads.find(x=>x.id===c.tid);return `<a class="pc" href="#thread-${esc(c.tid)}" style="display:block"><div class="pm">${c.stance?`<span class="stn">${esc(c.stance)}</span>`:''}<span>${ago(c.created)}</span>${c.anon?'<span>匿名</span>':''}</div><p style="margin:6px 0;font-size:14.5px">${esc(plain(c.body))}</p><p class="note" style="margin:0">${I('corner-down-right','width:13px;height:13px;vertical-align:-2px')} ${esc(t&&!t.deleted?t.title:'（削除済みの投稿）')}</p></a>`}).join('')}</div>`:'<div class="feed"><p class="empty">まだコメントしていません</p></div>'}
+  if(tab==='bm')b=feed(liveT().filter(t=>db.s.bm.includes(t.id)));
+  if(tab==='likes')b=feed(liveT().filter(t=>db.s.liked.includes(t.id)));
+  if(tab==='notifications'){b=notifList();db.notifs.forEach(n=>n.read=true);save();setTimeout(chrome,0)}
+  if(tab==='settings')b=`<div style="max-width:560px;display:grid;gap:12px;margin-top:6px"><section class="panel"><h3>表示</h3><label class="chk"><input type="checkbox" data-act="setspoil" ${db.s.showSpoil?'checked':''}>ネタバレを常に表示する</label><div class="row" style="margin-top:6px"><span style="font-size:14px">カラーモード</span><div style="display:flex;gap:6px">${[['dark','ダーク'],['light','ライト']].map(([k,l])=>`<button class="btn sm${getMode()===k?' pr':''}" data-act="setmode" data-k="${k}">${l}</button>`).join('')}</div></div></section><section class="panel"><h3>参加中のコミュニティ</h3><div class="kw">${db.s.joined.map(id=>work(id)).filter(Boolean).map(w=>`<a href="#work-${esc(w.id)}">${esc(w.name)}</a>`).join('')||'<span class="note">なし</span>'}</div></section><section class="panel"><h3>プレミアム会員 <span class="mock">将来機能</span></h3><p class="note" style="margin:0">広告非表示、AI考察アシスタント、考察マップの編集権限などを想定しています。</p></section></div>`;
+  if(tab==='admin'){const rs=db.reports.filter(r=>!r.done);b=`<p class="note" style="margin:6px 0 12px">本来は管理者のみが見られる画面です。プロトタイプ確認用に表示しています。通報3件以上のコメントは自動で一時非表示になります。</p>`+(rs.length?`<div class="feed">${rs.map(r=>{const tg=r.kind==='thread'?db.threads.find(t=>t.id===r.target):db.comments.find(c=>c.id===r.target);const tx=tg?(r.kind==='thread'?tg.title:tg.body):'（対象なし）';return `<div class="pc" style="display:block"><div class="pm"><span class="stn">${r.kind==='thread'?'投稿':'コメント'}</span><span style="color:#E46FA5;font-weight:600">${esc(r.reason)}</span><span class="num">通報 ${r.count}件</span><span>${ago(r.created)}</span></div><p style="margin:6px 0 10px;font-size:14.5px">${esc(plain(tx).slice(0,120))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="adel" data-id="${esc(r.id)}">${I('trash-2','width:15px;height:15px')}削除</button><button class="btn sm gh" data-act="aok" data-id="${esc(r.id)}">問題なし</button>${tg?`<a class="btn sm gh" href="#thread-${esc(r.kind==='thread'?tg.id:tg.tid)}">確認</a>`:''}</div></div>`}).join('')}</div>`:'<div class="feed"><p class="empty">未対応の通報はありません</p></div>')+`<section class="panel" style="margin-top:14px"><h3>${I('shield','color:var(--tl)')}荒らし・スパム対策（モック）</h3><p class="note" style="margin:0">実装済み：NGワード判定、連続投稿制限、重複検知、通報による自動非表示。将来：AIによる不適切投稿検知、端末単位の制限、信頼スコア。</p></section>`}
+  return profile(u,true)+`<div class="tabs" style="margin:14px 0 12px">${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="metab" data-k="${k}">${l}</button>`).join('')}</div>`+b;
+};
+function notifList(){return db.notifs.length?`<div class="feed">${db.notifs.map(n=>`<a class="pc" href="#${esc(n.link)}" style="display:flex;gap:12px;align-items:flex-start"><i class="cd" style="margin-top:9px;border-radius:50%;background:${n.read?'transparent':'var(--ac)'}"></i><span><span style="font-weight:${n.read?400:600};font-size:14.5px">${esc(n.text)}</span><br><span class="note">${ago(n.ts)}</span></span></a>`).join('')}</div>`:'<div class="feed"><p class="empty">通知はまだありません</p></div>'}
+V.notifications=()=>{ui.meTab='notifications';if(!me())return V.me();return V.me('notifications')};
+V.login=()=>{const m=ui.lm||'login';return `<div style="max-width:420px;margin:28px auto"><div style="display:flex;gap:10px;align-items:center">${logoMark(36)}<b class="en" style="font-size:20px;letter-spacing:.06em">NEXUS</b></div>
+  <h1 style="font-size:24px;margin:18px 0 4px">${m==='login'?'NEXUSにログイン':'NEXUSに登録'}</h1><p style="color:var(--mu);margin:0;font-size:14px">${m==='login'?'ログインして、考察の続きを。':'登録は30秒。読むだけでも、書くのも自由です。'}</p>
+  <p style="margin:12px 0"><span class="mock">モック認証：実際の認証は行わず、入力内容はこのブラウザにのみ保存されます</span></p>
+  <div class="tabs" style="margin-bottom:14px">${[['login','ログイン'],['signup','新規登録']].map(([k,l])=>`<button class="${m===k?'on':''}" data-act="lm" data-k="${k}">${l}</button>`).join('')}</div>
+  <form data-form="${m}" style="display:grid;gap:12px">${m==='signup'?`<div><label class="note" for="l-name">ニックネーム</label><input type="text" id="l-name" name="name" maxlength="20" required placeholder="例：深読みのサトウ"></div>`:''}<div><label class="note" for="l-mail">メールアドレス</label><input type="email" id="l-mail" name="mail" required placeholder="you@example.com"></div><div><label class="note" for="l-pw">パスワード</label><input type="password" id="l-pw" name="pw" required minlength="4" placeholder="4文字以上"></div><button class="btn pr" type="submit" style="margin-top:4px">${m==='login'?'ログイン':'登録してはじめる'}</button></form>
+  <div style="display:grid;gap:8px;margin-top:12px"><button class="btn" data-act="demologin">デモユーザー「ゆうき」でログイン</button><button class="btn gh" disabled>Google / X でログイン（将来対応）</button></div>
+  <p class="note" style="margin-top:16px">将来的には Supabase Auth 等に置き換える想定です。</p></div>`};
+V.nf=()=>`<div class="feed" style="margin-top:20px"><p class="empty">ページが見つかりませんでした。<br><a class="btn sm" href="#home" style="margin-top:12px">ホームへ</a></p></div>`;
+
+/* ============================ router ============================ */
+const ui={viewed:new Set(),revealed:new Set(),collapsed:new Set(),q:'',workTab:{}};
+try{ui.q=sessionStorage.getItem('nexus.q')||''}catch(e){}
+function route(){
+  const h=location.hash.slice(1)||'home';let html,key=h;
+  if(h.startsWith('thread-'))html=V.thread(h.slice(7)),key='thread';
+  else if(h.startsWith('cat-'))html=V.cat(h.slice(4));
+  else if(h.startsWith('work-'))html=V.work(h.slice(5)),key='work';
+  else if(h.startsWith('case-'))html=V.case(h.slice(5)),key='cases';
+  else if(h.startsWith('user-'))html=V.user(h.slice(5)),key='user';
+  else if(V[h]&&!['case','cat','work','thread','user','nf'].includes(h))html=V[h]();
+  else html=V.nf();
+  if(html==='')return;
+  if(mapRO){mapRO.disconnect();mapRO=null}
+  $('#app').innerHTML=html;
+  lnav(key==='notifications'?'me':key);rail();
+  document.querySelectorAll('.bnav a').forEach(a=>a.classList.toggle('on',a.dataset.r===key||(key==='notifications'&&a.dataset.r==='me')));
+  chrome();icons();
+  const svg=$('#msvg');if(svg){mapRO=new ResizeObserver(()=>drawMap(svg));mapRO.observe(svg);drawMap(svg)}
+  if(h==='new'){simCheck();hypSelect()}
+  if(h==='search'&&!ui.q&&matchMedia('(max-width:860px)').matches){const q=$('#q2');q&&q.focus()}
+}
+function render(keep){const y=scrollY;route();if(keep)scrollTo(0,y)}
+function getMode(){try{return localStorage.getItem(MODE)||'dark'}catch(e){return 'dark'}}
+function applyMode(){document.documentElement.classList.toggle('light',getMode()==='light')}
+function chrome(){
+  const u=me(),n=u?db.notifs.filter(x=>!x.read).length:0;
+  $('#me').innerHTML=u?`<a href="#me" class="ib" aria-label="マイページ">${avatar(u,30)}</a>`:`<a class="btn sm" href="#login">ログイン</a>`;
+  for(const id of ['#nb','#nb2']){const b=$(id);b.hidden=!n;b.textContent=n}
+  $('#lg2').innerHTML=logoMark(28);
+  const qi=$('#q');if(qi&&document.activeElement!==qi)qi.value=ui.q;
+}
+
+/* ============================ moderation (mock) ============================ */
+const NG=['死ね','殺す','氏ね','きもい','カス','稼げる方法','副業で月収'];
+function check(text){
+  if(NG.some(w=>text.includes(w)))return '不適切な表現・宣伝の可能性がある語句が含まれています。表現を見直してください。';
+  if((text.match(/https?:\/\//g)||[]).length>2)return 'リンクが多すぎます（スパム対策）';
+  const d=now()-(db.s.lastPost||0);if(d<30000)return `連続投稿はできません。あと${Math.ceil((30000-d)/1000)}秒お待ちください`;
+  return null;
+}
+
+/* ============================ actions ============================ */
+const tog=(arr,id)=>{const i=arr.indexOf(id);if(i<0){arr.push(id);return true}arr.splice(i,1);return false};
+const A={
+  mode(){try{localStorage.setItem(MODE,getMode()==='dark'?'light':'dark')}catch(e){}applyMode();toast(getMode()==='dark'?'ダークモード':'ライトモード');if(location.hash==='#me')render(true);else{const s=$('#msvg');s&&drawMap(s)}},
+  setmode(el){try{localStorage.setItem(MODE,el.dataset.k)}catch(e){}applyMode();render(true)},
+  close(el,e){if(el.classList.contains('ov')&&e.target!==el)return;closeModal()},
+  ftab(el){ui[el.dataset.key+'Tab']=el.dataset.k;ui[el.dataset.key+'Lim']=12;render(true)},
+  ftype(el){ui[el.dataset.key+'Type']=el.dataset.k;render(true)},
+  more(el){ui[el.dataset.key+'Lim']=(ui[el.dataset.key+'Lim']||12)+12;render(true)},
+  casecat(el){ui.caseCat=el.dataset.k;render(true)},casesort(el){ui.caseSort=el.dataset.k;render(true)},
+  mapcase(el){ui.mapCase=el.dataset.k;ui.mapSel='root';render(true)},
+  node(el){ui.mapSel=el.dataset.id;drawMap($('#msvg'));if(matchMedia('(max-width:980px)').matches)$('#nodeinfo').scrollIntoView({behavior:'smooth',block:'nearest'})},
+  selnode(el){ui.mapCase=el.dataset.case;ui.mapSel=el.dataset.node;ui.keepSel=true},
+  wtab(el){ui.workTab[el.dataset.id]=el.dataset.k;render(true)},
+  csort(el){ui.cSort=el.dataset.k;render(true)},rk(el){ui.rk=el.dataset.k;render(true)},per(el){ui.per=el.dataset.k;render(true)},
+  metab(el){ui.meTab=el.dataset.k;if(location.hash!=='#me')location.hash='me';else render(true)},
+  lm(el){ui.lm=el.dataset.k;render()},
+  sf(el){ui.sf={...(ui.sf||{cat:'',type:'',sort:'rel'}),[el.dataset.k]:el.dataset.v};render(true)},
+  tagsearch(el){ui.q='#'+el.dataset.tag;ui.sf=null;try{sessionStorage.setItem('nexus.q',ui.q)}catch(e){}if(location.hash==='#search')render()},
+  like(el){const t=db.threads.find(x=>x.id===el.dataset.id);t.likes+=tog(db.s.liked,t.id)?1:-1;save();render(true)},
+  likec(el){const c=db.comments.find(x=>x.id===el.dataset.id);c.likes+=tog(db.s.liked,c.id)?1:-1;save();render(true)},
+  bm(el){if(needLogin('保存（ブックマーク）はログインすると使えます。'))return;toast(tog(db.s.bm,el.dataset.id)?'保存しました':'保存を解除しました');save();render(true)},
+  vote(el){db.s.votes[el.dataset.id]=el.dataset.k;save();render(true)},
+  join(el){if(needLogin('コミュニティへの参加はログインすると使えます。'))return;const on=tog(db.s.joined,el.dataset.id);if(on&&!db.s.follow.includes(el.dataset.id))db.s.follow.push(el.dataset.id);save();render(true);toast(on?'コミュニティに参加しました。新着はホームの「参加中のコミュニティ」に届きます':'コミュニティから退出しました')},
+  followuser(){toast('ユーザーフォローは将来実装予定です（モック）')},
+  share(el){const url=location.href.split('#')[0]+'#thread-'+el.dataset.id;const fb=()=>modal(`<h3>リンクを共有</h3><input type="text" value="${esc(url)}" readonly><div style="margin-top:12px"><button class="btn" data-act="close">閉じる</button></div>`);try{navigator.clipboard.writeText(url).then(()=>toast('リンクをコピーしました'),fb)}catch(e){fb()}},
+  reveal(el){el.classList.toggle('on')},
+  revealthread(el){ui.revealed.add(el.dataset.id);render(true)},
+  showhidden(el){ui.revealed.add(el.dataset.id);render(true)},
+  collapse(el){const id=el.dataset.id;ui.collapsed.has(id)?ui.collapsed.delete(id):ui.collapsed.add(id);render(true)},
+  jump(el){const t=document.getElementById('cm-'+el.dataset.n);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1400)}else toast('そのコメントは見つかりません（折りたたみ中の可能性）')},
+  reply(el){const b=document.getElementById('rb-'+el.dataset.id);if(b.innerHTML){b.innerHTML='';return}const c=db.comments.find(x=>x.id===el.dataset.id);b.innerHTML=composer(c.tid,c.id,el.dataset.n);icons();b.querySelector('textarea').focus()},
+  cancelreply(el){const b=el.closest('.rbox');if(b)b.innerHTML=''},
+  report(el){modal(`<h3>通報する</h3><p style="color:var(--mu);margin:0 0 10px;font-size:14px">運営が内容を確認します。通報したことが相手に通知されることはありません。</p><form data-form="report" data-kind="${esc(el.dataset.kind)}" data-id="${esc(el.dataset.id)}" style="display:grid;gap:2px">${['スパム・宣伝','誹謗中傷・荒らし','実在人物に関する根拠のない噂','ネタバレへの配慮がない','その他'].map((r,i)=>`<label class="chk"><input type="radio" name="reason" value="${r}" ${i?'':'checked'}>${r}</label>`).join('')}<div style="display:flex;gap:8px;margin-top:12px"><button class="btn pr" type="submit">通報する</button><button class="btn" type="button" data-act="close">キャンセル</button></div></form>`)},
+  delt(el){modal(`<h3>投稿を削除しますか？</h3><p style="color:var(--mu);margin:0">削除すると元に戻せません。</p><div style="display:flex;gap:8px;margin-top:16px"><button class="btn pr" data-act="dodelt" data-id="${esc(el.dataset.id)}">削除する</button><button class="btn" data-act="close">キャンセル</button></div>`)},
+  dodelt(el){db.threads.find(x=>x.id===el.dataset.id).deleted=true;save();closeModal();toast('投稿を削除しました');location.hash='me'},
+  delc(el){const c=db.comments.find(x=>x.id===el.dataset.id);c.deleted=true;save();render(true);toast('コメントを削除しました',()=>{c.deleted=false;save();render(true)})},
+  adel(el){const r=db.reports.find(x=>x.id===el.dataset.id);r.done=true;const t=r.kind==='thread'?db.threads.find(x=>x.id===r.target):db.comments.find(x=>x.id===r.target);if(t)t.deleted=true;save();render(true);toast('削除しました')},
+  aok(el){const r=db.reports.find(x=>x.id===el.dataset.id);r.done=true;const c=r.kind==='comment'&&db.comments.find(x=>x.id===r.target);if(c)c.hidden=false;save();render(true);toast('通報を解除しました')},
+  promptpost(el){ui.prefill={type:'free',title:el.dataset.p.replace(/[？?]$/,'')+'について語りたい',tags:'今日のお題'}},
+  prefill(el){const d=el.dataset;ui.prefill={cat:d.cat,work:d.work,title:d.title,type:d.type,case:d.case};if(d.case&&!d.work){const w=work(kase(d.case).work);ui.prefill.work=w.name;ui.prefill.cat=w.cat}ui.preHyp=d.hyp||null;ui.upImg=null},
+  preview(){const f=$('#pf'),b=f.elements.body.value.trim();$('#prev').innerHTML=b?`<div class="prev"><div class="note" style="margin-bottom:8px">プレビュー</div>${typeL(f.elements.type.value)}<div style="font-size:19px;font-weight:700;margin:8px 0">${esc(f.elements.title.value)}</div>${ui.upImg?`<img src="${esc(ui.upImg)}" alt="" style="max-width:100%;border-radius:8px;margin-bottom:8px">`:''}<div>${fmtBody(b)}</div></div>`:'<p class="note">本文を入力するとプレビューできます</p>'},
+  cleardraft(){db.s.draft=null;ui.upImg=null;save();render();toast('下書きを消去しました')},
+  rmimg(){ui.upImg=null;render(true)},
+  editprof(){const u=me();modal(`<h3>プロフィールを編集</h3><form data-form="prof" style="display:grid;gap:8px"><label class="note" for="p-n">ニックネーム</label><input type="text" id="p-n" name="name" value="${esc(u.name)}" maxlength="20" required><label class="note" for="p-b">自己紹介</label><textarea id="p-b" name="bio" rows="3" maxlength="160">${esc(u.bio)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn pr" type="submit">保存</button><button class="btn" type="button" data-act="close">キャンセル</button></div></form>`)},
+  logout(){db.s.me=null;save();toast('ログアウトしました');location.hash='home';render()},
+  demologin(){if(!user('u1'))db.users.push({id:'u1',no:1,name:'ゆうき',bio:'',color:'#8B7CF6',joined:now()});db.s.me='u1';save();toast('デモユーザーでログインしました');location.hash='me'},
+  setspoil(el){db.s.showSpoil=el.checked;save();toast(el.checked?'ネタバレを常に表示します':'ネタバレを伏せて表示します')},
+  reset(){modal(`<h3>デモデータを初期化しますか？</h3><p style="color:var(--mu);margin:0">このブラウザに保存した投稿・コメント・保存などが、すべて初期状態に戻ります。</p><div style="display:flex;gap:8px;margin-top:16px"><button class="btn pr" data-act="doreset">初期化する</button><button class="btn" data-act="close">キャンセル</button></div>`)},
+  dataset(){const to=db.mode==='sample'?'launch':'sample';modal(`<h3>${to==='sample'?'サンプルデータ':'公開初日の状態'}に切り替えますか？</h3><p style="color:var(--mu);margin:0">${to==='sample'?'架空のユーザー・投稿が入った、盛り上がっている状態のサンプルを表示します。':'運営が用意した考察テーマと考察スレだけがある、公開直後の状態を表示します。'}このブラウザで追加した投稿などは消えます。</p><div style="display:flex;gap:8px;margin-top:16px"><button class="btn pr" data-act="dodataset" data-k="${to}">切り替える</button><button class="btn" data-act="close">キャンセル</button></div>`)},
+  dodataset(el){db=seed(el.dataset.k);save();closeModal();ui.viewed.clear();ui.mapCase=null;location.hash='home';render();toast(el.dataset.k==='sample'?'サンプルデータを表示中':'公開初日の状態を表示中')},
+  doreset(){db=seed(db.mode);save();closeModal();ui.viewed.clear();location.hash='home';render();toast('初期化しました')}
+};
+const PASSIVE=new Set(['tagsearch','promptpost','prefill','setspoil','selnode']);
+
+/* ============================ forms ============================ */
+const replies=[['賛成','その視点はなかった。読み返して確かめてみます'],['反論','面白いけど、根拠がもう少しほしい。他に描写あったっけ？'],['補足','それに関連して、序盤にも似た場面があった気がする'],['別解釈','逆に考えると、まったく別の読み方もできそう']];
+const F={
+  search(f){ui.q=f.elements.q.value.trim();ui.sf=null;try{sessionStorage.setItem('nexus.q',ui.q)}catch(e){}f.elements.q.blur();if(location.hash==='#search')render();else location.hash='search'},
+  comment(f){
+    const body=f.elements.body.value.trim();if(!body)return;const err=check(body);if(err){toast(err);return}
+    const u=me(),anon=!u||f.elements.anon.checked;
+    if(db.comments.some(x=>x.tid===f.dataset.tid&&x.body===body&&live(x))){toast('同じ内容のコメントがすでにあります');return}
+    const c={id:'c'+rid(),tid:f.dataset.tid,parent:f.dataset.parent||null,author:u?u.id:null,anon,stance:f.elements.stance.value||null,body,likes:0,created:now()};
+    db.comments.push(c);db.s.lastPost=now();save();render(true);toast('書き込みました');
+    setTimeout(()=>{ // デモ：他のユーザーの反応をシミュレーション
+      if(!db.comments.includes(c)||c.deleted)return;
+      const pool=db.users.filter(x=>x.id!==db.s.me&&!x.official);if(!pool.length)return;const r=pool[Math.floor(Math.random()*pool.length)],rp=replies[Math.floor(Math.random()*replies.length)];
+      const n=db.comments.filter(x=>x.tid===c.tid).sort((a,b)=>a.created-b.created).indexOf(c)+1;
+      db.comments.push({id:'c'+rid(),tid:c.tid,parent:c.id,author:r.id,anon:false,stance:rp[0],body:`>>${n} ${rp[1]}`,likes:0,created:now(),sim:true});
+      save();if(u)notify(`${r.name}さんがあなたのコメントに返信しました（デモの自動返信）`,'thread-'+c.tid);
+      if(location.hash==='#thread-'+c.tid&&!document.activeElement.matches('textarea,input'))render(true);
+    },7000);
+  },
+  post(f){
+    const E=f.elements,title=E.title.value.trim(),body=E.body.value.trim();if(!title||!body)return;
+    const err=check(title+body);if(err){toast(err);return}
+    if(db.threads.some(t=>!t.deleted&&t.title===title)){toast('同じタイトルの投稿がすでにあります');return}
+    const u=me(),anon=!u||E.anon.checked,wn=E.work.value.trim();
+    let w=wn?db.works.find(x=>x.name===wn):null;
+    if(wn&&!w){w={id:'w'+rid(),name:wn,cat:E.cat.value,color:['#3a3f8f','#1f6b5f','#7a2e5a','#7a5a12'][Math.floor(Math.random()*4)],members:1,desc:'ユーザーによって新しく作られたコミュニティです。'};db.works.push(w)}
+    const tags=[...new Set(E.tags.value.split(/[\s,、#＃]+/).map(s=>s.trim()).filter(Boolean))].slice(0,5);
+    const t={id:'t'+rid(),type:E.type.value,cat:E.cat.value,work:w?w.id:null,case:E.case.value||null,author:u?u.id:null,anon,title,body,tags,spoiler:E.spoiler.checked,created:now(),views:0,likes:0,img:null,imgData:ui.upImg||null};
+    db.threads.push(t);
+    const k=t.case&&kase(t.case);
+    if(k){const lab=[...title].length>22?[...title].slice(0,22).join('')+'…':title;
+      if(t.type==='hyp')k.hyps.push({id:'h'+rid(),label:lab,sup:0,thread:t.id,ev:[]});
+      if((t.type==='evi'||t.type==='cnt')&&E.hyp){const h=k.hyps.find(x=>x.id===E.hyp.value);if(h)h.ev.push({id:'e'+rid(),k:t.type==='evi'?'e':'c',label:lab,text:plain(body).slice(0,80),thread:t.id})}}
+    db.s.lastPost=now();db.s.draft=null;ui.upImg=null;
+    try{save()}catch(e){}
+    toast(k&&t.type!=='mys'&&t.type!=='free'?`投稿しました。${caseNo(k)}の考察マップにも追加されました`:'投稿しました');location.hash='thread-'+t.id;
+  },
+  report(f){const k=f.dataset.kind,id=f.dataset.id;let r=db.reports.find(x=>x.target===id&&!x.done);if(r)r.count++;else{r={id:'r'+rid(),kind:k,target:id,reason:f.elements.reason.value,count:1,created:now()};db.reports.push(r)}if(k==='comment'&&r.count>=3){const c=db.comments.find(x=>x.id===id);if(c)c.hidden=true}save();closeModal();render(true);toast('通報を受け付けました。ご協力ありがとうございます')},
+  login(f){const u=db.users.find(x=>x.mail&&x.mail===f.elements.mail.value.trim());db.s.me=u?u.id:'u1';save();toast('ログインしました（モック）');location.hash='me'},
+  signup(f){const name=f.elements.name.value.trim();if(db.users.some(u=>u.name===name)){toast('そのニックネームはすでに使われています');return}const u={id:'u'+rid(),no:db.users.length+1,name,bio:'',mail:f.elements.mail.value.trim(),color:['#8B7CF6','#3E8BE0','#2BA594','#C0609A'][Math.floor(Math.random()*4)],joined:now()};db.users.push(u);Object.assign(db.s,{me:u.id,bm:[],liked:[],follow:[],joined:[],votes:{}});save();notify('NEXUSへようこそ！ まずは気になるコミュニティに参加してみよう','cases');toast('登録しました（モック）');location.hash='me'},
+  prof(f){const u=me();u.name=f.elements.name.value.trim()||u.name;u.bio=f.elements.bio.value.trim();save();closeModal();render(true);toast('保存しました')}
+};
+function simCheck(){
+  const f=$('#pf');if(!f)return;const q=f.elements.title.value.trim(),box=$('#sim');if(!box)return;if(q.length<3){box.innerHTML='';return}
+  const cl=x=>x.replace(/[『』「」“”、。！？!?・\s]/g,''),gr=x=>{x=cl(x);const o=new Set();for(let i=0;i<x.length-1;i++)o.add(x.slice(i,i+2));return o},qg=gr(q);
+  const hits=liveT().map(t=>{let n=0;gr(t.title).forEach(k=>{if(qg.has(k))n++});return{t,n}}).filter(o=>o.n>=3).sort((a,b)=>b.n-a.n).slice(0,3).map(o=>o.t);
+  box.innerHTML=hits.length?`<div class="sim">似た考察があります。合流すると議論が深まるかも：<br>${hits.map(t=>`・<a href="#thread-${esc(t.id)}">${esc(t.title)}</a>`).join('<br>')}</div>`:'';
+}
+let dt;
+document.addEventListener('input',e=>{const f=e.target.form;if(f&&f.id==='pf'){if(e.target.name==='title')simCheck();clearTimeout(dt);dt=setTimeout(()=>{const E=f.elements;db.s.draft={type:E.type.value,cat:E.cat.value,work:E.work.value,case:E.case.value,title:E.title.value,body:E.body.value,tags:E.tags.value,spoiler:E.spoiler.checked,anon:E.anon.checked};save()},400)}});
+document.addEventListener('change',e=>{
+  if(e.target.closest('#pf')&&(e.target.name==='type'||e.target.name==='case'))hypSelect();
+  if(e.target.id==='f-img'&&e.target.files[0]){const file=e.target.files[0],rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ui.upImg=c.toDataURL('image/jpeg',.78);$('#imgprev').innerHTML=`<img src="${ui.upImg}" alt="選択した画像">`};im.src=rd.result};rd.readAsDataURL(file)}
+});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(!f)return;if(!PASSIVE.has(el.dataset.act)&&el.dataset.act!=='close')e.preventDefault();if(el.dataset.act==='close'&&el.tagName==='A'){closeModal();return}f(el,e)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeModal();
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.sp,.nd')){e.preventDefault();e.target.matches('.sp')?e.target.classList.toggle('on'):A.node(e.target)}
+  if(e.key==='/'&&!e.target.matches('input,textarea,select')){const q=$('#q');if(q&&q.offsetParent){e.preventDefault();q.focus()}}
+});
+document.addEventListener('submit',e=>{const f=e.target,h=F[f.dataset.form];if(h){e.preventDefault();h(f)}});
+addEventListener('hashchange',()=>{closeModal();const keep=ui.keepSel;ui.keepSel=false;if(keep){const h=location.hash.slice(1);if(h.startsWith('case-')){const id=h.slice(5),s=ui.mapSel;route();if(ui.mapCase===id&&s){ui.mapSel=s;drawMap($('#msvg'))}scrollTo(0,0);return}}route();scrollTo(0,0)});
+applyMode();route();
+}
+</script>
+</body>
+</html>
